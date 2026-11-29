@@ -1,58 +1,262 @@
-/* CSS Document to control Madrigal formating */
+/* This code styles the documentation pages that do not load Bootstrap. */
 
-.navigation td          { background-color: #99ccff;
-                          font-weight: bold;
-                          font-family: avantgarde, sans-serif;
-                          font-size: 110%; }
-						  
-.navigation             { background-color: #99ccff;
-                          font-weight: bold;
-                          font-family: avantgarde, sans-serif;
-                          font-size: 110%; }
-						  
-.nav_cgi                 {
-	background-color: #99ccff;
-	font-family: avantgarde, sans-serif;
-	font-size: medium;
-	font-style: normal;
-	font-weight: normal;
+@import url("fonts/fonts.css");
+
+:root {
+  --bg: #f7f9fc;
+  --surface: #fbfcfe;
+  --surface-2: #ffffff;
+  --line: #c4c9d2;
+  --line-soft: #e1e5eb;
+  --text: #16191f;
+  --muted: #4d5361;
+  --accent: #1d5ba3;
+  --accent-strong: #174b87;
+  --link: #1d5ba3;
+  --focus: #1d5ba3;
+  --hover: #e8edf4;
+  --font-ui: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+  --radius: 4px;
+  --gutter: clamp(16px, 3.2vw, 40px);
+  color-scheme: light;
 }
-						  
-/*
- * Taken from python documentation
- */
 
+html {
+  scrollbar-gutter: stable;
+  scrollbar-color: #a3a8b2 var(--bg);
+}
 
-a:link:active           { color: #ff0000; }
-a:link:hover            { background-color: #bbeeff; }
-a:visited:hover         { background-color: #bbeeff; }
-a:visited               { color: #551a8b; }
-a:link                  { color: #0000bb; }
+/* The :root body selector overrides the inline "html body" rule on each page. */
+:root body {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 64px;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
 
-h1, h2, h3, h4, h5, h6  { font-family: avantgarde, sans-serif;
-                          font-weight: bold; }
-h1                      { font-size: 180%; }
-h2                      { font-size: 150%; }
-h3, h4                  { font-size: 120%; }
+::selection { background: #cfe0f5; color: var(--text); }
 
-/* These are section titles used in navigation links, so make sure we
- * match the section header font here, even it not the weight.
- */
-.sectref                { font-family: avantgarde, sans-serif; }
-/* And the label before the titles in navigation: */
-.navlabel               { font-size: 85%; }
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  line-height: 1.25;
+}
 
-/* For code samples and such; make these more like the verbatim
-   environments used in the standard docs: */
-.body pre            { color: #00008b;
-                       font-family: lucida typewriter, lucidatypewriter,
-                                    monospace;
-                       font-size: 90%;
-                       margin-left: 2em; }
+h1 { margin: 24px 0 16px; font-size: 32px; }
+h2 { margin: 40px 0 12px; font-size: 26px; }
+h3 { margin: 32px 0 10px; font-size: 21px; }
+h4 { margin: 24px 0 8px; font-size: 18px; }
+h5, h6 { margin: 20px 0 8px; font-size: 16px; }
 
-/*
- * Some specialization for printed output.
- */
+center,
+h1[align="center"],
+h2[align="center"] { text-align: left; }
+
+p, li { max-width: 80ch; }
+
+a:link,
+a:visited {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:link:hover,
+a:visited:hover,
+a:link:focus,
+a:visited:focus {
+  color: var(--accent-strong);
+  background: none;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+hr {
+  height: 0;
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+ul ul, ol ol, ul ol, ol ul { margin: 4px 0; }
+
+/* Code */
+
+pre,
+code,
+tt,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+/* The code wraps so that the pages fit on a phone screen. */
+pre,
+.body pre {
+  margin: 12px 0 20px;
+  padding: 10px 16px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 0;
+  border-left: 3px solid var(--line);
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Some pages divide one code listing into multiple <pre> elements. */
+pre + pre {
+  margin-top: -20px;
+  padding-top: 0;
+}
+
+code, tt {
+  padding: 1px 4px;
+  background: var(--hover);
+  border-radius: var(--radius);
+  font-size: 0.9em;
+}
+
+pre code, pre tt { padding: 0; background: none; }
+
+/* These rules replace inline code colors that have less than 4.5:1 contrast. */
+pre .na { color: #5b6a1e; }
+pre .nl { color: #6e6e00; }
+pre .ni,
+pre .go { color: #666666; }
+pre .ne { color: #b8322c; }
+pre .nd,
+pre .ow { color: #8f1fd6; }
+pre .cp { color: #8a5a00; }
+pre .se { color: #a0521a; }
+pre .si,
+pre .sr { color: #9c4469; }
+font[color="#bc8f8f" i] { color: #8c5c5c; }
+
+/* Tables that use the border attribute */
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+table[border] {
+  margin: 12px 0 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+table[border] > tbody > tr > td,
+table[border] > tbody > tr > th,
+table[border] > tr > td,
+table[border] > tr > th,
+table[border] > thead > tr > th {
+  padding: 6px 10px;
+  border: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+table[border] th {
+  border-bottom: 2px solid var(--text);
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Page navigation bars */
+
+/* If a browser does not support :has(), it ignores all selectors in the same list. */
+table.navigation {
+  width: 100%;
+  margin: 0 0 12px;
+  background: var(--surface-2);
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
+}
+
+table:has(> tbody > tr > td.navigation) {
+  width: 100%;
+  margin: 0 0 12px;
+  background: var(--surface-2);
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
+}
+
+table.navigation td,
+td.navigation,
+.navigation td {
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+table.navigation td + td { border-left: 1px solid var(--line-soft); }
+
+table.navigation a:link,
+table.navigation a:visited,
+td.navigation a:link,
+td.navigation a:visited { text-decoration: none; }
+
+table.navigation a:hover,
+td.navigation a:hover { text-decoration: underline; }
+
+table.navigation img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: grayscale(1);
+}
+
+.online-navigation {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.navlabel {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sectref { font-family: var(--font-ui); }
+
+.nav_cgi {
+  background: var(--surface-2);
+  font-family: var(--font-ui);
+}
+
+img { max-width: 100%; height: auto; }
+
+/* Long file names in tables wrap on a phone screen. */
+@media (max-width: 559px) {
+  table { max-width: 100%; }
+  td, th { overflow-wrap: anywhere; }
+}
+
 @media print {
-  .online-navigation    { display: none; }
-  }
+  .online-navigation,
+  table.navigation { display: none; }
+}

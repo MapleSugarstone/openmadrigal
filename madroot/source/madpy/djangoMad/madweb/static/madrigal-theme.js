@@ -1,0 +1,171 @@
+/* Header menus, tooltips, copy buttons, and table scrolling */
+(function () {
+  'use strict';
+
+  var $ = window.jQuery;
+  var toggle = document.querySelector('.mh-menu-toggle');
+  var nav = document.getElementById('mh-nav');
+
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('is-open'));
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+        setMenu(false);
+      }
+    });
+
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', function (mq) {
+      if (mq.matches) setMenu(false);
+    });
+  }
+
+  // An open menu can obscure the focused element (WCAG 2.4.11).
+  document.addEventListener('focusin', function (event) {
+    var target = event.target;
+    if (nav && nav.classList.contains('is-open') && !nav.contains(target) && !toggle.contains(target)) {
+      setMenu(false);
+    }
+    var open = document.querySelectorAll('.mh-nav .dropdown.open');
+    for (var i = 0; i < open.length; i++) {
+      // Opening one menu closes the others.
+      if ($ && open[i].classList.contains('open') && !open[i].contains(target)) {
+        $(open[i]).children('[data-toggle="dropdown"]').dropdown('toggle');
+      }
+    }
+  });
+
+  // In Bootstrap 3, tooltips close when the cursor moves over them and do not respond to the Escape key (WCAG 1.4.13).
+  if ($ && $.fn.tooltip) {
+    $(document).on('shown.bs.tooltip', function (event) {
+      var tip = $(event.target).data('bs.tooltip');
+      if (!tip || tip.mhHoverable) return;
+      tip.mhHoverable = true;
+      var show = tip.options.delay && tip.options.delay.show ? tip.options.delay.show : 0;
+      tip.options.delay = { show: show, hide: 200 };
+      tip.tip().on('mouseenter', function () {
+        tip.hoverState = 'in';
+        window.clearTimeout(tip.timeout);
+      }).on('mouseleave', function () {
+        tip.leave(tip);
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      $('[aria-describedby^="tooltip"]').tooltip('hide');
+      if ($.fn.popover) $('[aria-describedby^="popover"]').popover('hide');
+    });
+  }
+
+  // Tables that load later via AJAX are not wrapped.
+  var main = document.getElementById('main');
+  var scrollers = [];
+
+  function tableLabel(table) {
+    if (table.caption && table.caption.textContent.trim()) return table.caption.textContent.trim();
+    var headings = main.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    var label = 'Table';
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING && headings[i].textContent.trim()) {
+        label = headings[i].textContent.trim();
+      }
+    }
+    return label;
+  }
+
+  // Only a scrollable region needs keyboard focus.
+  function updateScrollers() {
+    for (var i = 0; i < scrollers.length; i++) {
+      var box = scrollers[i];
+      if (box.scrollWidth > box.clientWidth + 1) {
+        box.setAttribute('tabindex', '0');
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', box.mhLabel);
+      } else {
+        box.removeAttribute('tabindex');
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  if (main) {
+    var tables = main.querySelectorAll('table');
+    for (var t = 0; t < tables.length; t++) {
+      var table = tables[t];
+      if (table.parentElement.closest('table, .table-responsive, .mh-table-scroll')) continue;
+      var box = document.createElement('div');
+      box.className = 'mh-table-scroll';
+      box.mhLabel = tableLabel(table);
+      table.parentNode.insertBefore(box, table);
+      box.appendChild(table);
+      scrollers.push(box);
+    }
+    var pending = false;
+    window.addEventListener('resize', function () {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () { pending = false; updateScrollers(); });
+    });
+    updateScrollers();
+    window.addEventListener('load', updateScrollers);
+  }
+
+  var live = document.getElementById('mh-live');
+
+  function announce(message) {
+    if (!live) return;
+    live.textContent = '';
+    window.setTimeout(function () { live.textContent = message; }, 50);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) { resolve(); } else { reject(new Error('copy failed')); }
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-copy-target]');
+    if (!button) return;
+    var source = document.querySelector(button.getAttribute('data-copy-target'));
+    if (!source) return;
+    copyText(source.textContent.trim()).then(function () {
+      button.classList.add('is-done');
+      announce('Copied to clipboard');
+      window.clearTimeout(button._mhTimer);
+      button._mhTimer = window.setTimeout(function () { button.classList.remove('is-done'); }, 2000);
+    }, function () {
+      announce('Copy failed. Please select the text and copy it manually.');
+    });
+  });
+})();

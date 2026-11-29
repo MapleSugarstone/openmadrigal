@@ -1,0 +1,26 @@
+<footer class="mh-footer">
+	<div class="mh-footer__inner">
+		<div>
+			<p class="mh-footer__name">Madrigal database{% if site_name %} at {{ site_name }}{% endif %}</p>
+			<p>Madrigal is an upper-atmospheric science database used by research groups around the world. The Madrigal software is open source and available from <a href="https://cedar.openmadrigal.org/openmadrigal">OpenMadrigal</a>.</p>
+		</div>
+		<nav aria-label="Help">
+			<h2>Help</h2>
+			<ul>
+				<li><a href="{% url 'docs' 'madContents.html' %}">Documentation</a></li>
+				<li><a href="{% url 'docs' 'wt_contents.html' %}">Web interface tutorial</a></li>
+				<li><a href="{% url 'docs' 'rt_contents.html' %}">Remote data access using Python, MATLAB, and IDL</a></li>
+			</ul>
+		</nav>
+		{% if site_list %}
+		<nav aria-label="Madrigal sites">
+			<h2>Madrigal sites</h2>
+			<ul class="mh-footer__sites">
+				{% for siteName, siteUrl in site_list %}
+				<li><a href="{{ siteUrl }}">{{ siteName }}</a></li>
+				{% endfor %}
+			</ul>
+		</nav>
+		{% endif %}
+	</div>
+</footer>

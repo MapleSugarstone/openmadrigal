@@ -1,112 +1,74 @@
-{% comment %}
-	Written by Bill Rideout brideout@haystack.mit.edu
-	
-	Base template for Madrigal single experiment web interface
-	
-	$Id: base_single.html 7652 2024-06-25 20:18:56Z brideout $
-{% endcomment %}
-
-{# Load CSS and JavaScript #}
-{% load static %}
-
-<script type="text/javascript" src="{% static "jquery.min.js" %}"></script>
-
-<link rel="stylesheet" href="{% static "lib/css/bootstrap.min.css" %}" type="text/css" />
-<script type="text/javascript" src="{% static "lib/js/bootstrap.min.js" %}"></script>
-
-{% load bootstrap3 %}
-
-<link rel="stylesheet" href="{% static "bootstrap_calendar/css/bootstrap_calendar.css" %}" type="text/css" />
-<script type="text/javascript" src="{% static "bootstrap_calendar/js/bootstrap_calendar.js" %}"></script>
-
-<!DOCTYPE html>
-<html>
+{# The AJAX views replace the blocks below, so maintain their order and nesting. #}{% load static %}{% load bootstrap3 %}<!DOCTYPE html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" type="image/png" href="/static/favicon.ico"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{% block title %}Madrigal Database{% endblock %}</title>
-    <style type="text/css">
-		html body {
-	    	background-color: {{bg_color}};
-		}
-		.breadcrumb > li + li:before {
-		    content: none;
-		}
-	</style>
-    {% block extra_head %}{% endblock %}
-    {% block ajax_js %}{% endblock %}
+	<link rel="icon" href="{% static 'favicon.ico' %}">
+	<link rel="preload" href="{% static 'fonts/atkinson-next-normal-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="{% static 'lib/css/bootstrap.min.css' %}">
+	<link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+	<link rel="stylesheet" href="{% static 'bootstrap_calendar/css/bootstrap_calendar.css' %}">
+	<link rel="stylesheet" href="{% static 'madrigal-theme.css' %}">
+	<script src="{% static 'jquery.min.js' %}"></script>
+	<script src="{% static 'lib/js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'bootstrap_calendar/js/bootstrap_calendar.js' %}"></script>
+	<script src="{% static 'madrigal-theme.js' %}" defer></script>
+	{% block extra_head %}{% endblock %}
+	{% block ajax_js %}{% endblock %}
 </head>
 <body>
 	<div class="loader" style="display:none"></div>
-	<div class="container-fluid">
+	<a class="mh-skip" href="#main">Skip to main content</a>
 	{% include "navbar.html" %}
-	
-	   <center><h4>Select single Madrigal experiment</h4></center>
+
+	<main id="main" class="mh-main mh-single container-fluid" tabindex="-1">
+		<div class="mh-pagehead">
+			<h1 class="mh-title">Select one experiment</h1>
+			<p class="mh-lead">Filter by instrument category, instrument, and date. Then select an experiment and a file to view its data, plots, and downloads.</p>
+		</div>
 
 		<div class="row">
 			<div class="col-sm-12">
-		    {% bootstrap_messages %}
-		    </div>
-	    </div>
-	    
-	    {% if form.errors %}
-	    <div class="row">
+			{% bootstrap_messages %}
+			</div>
+		</div>
+
+		{% if form.errors %}
+		<div class="row">
 			<div class="col-sm-12">
-		    <p style="color: red;">
-		        Please correct the error{{ form.errors|pluralize }} below.
-		        {{ form.errors }}
-		    </p>
-		    </div>
-	    </div>
-	    {% endif %}
-	    
-	    <div class="row">
-			
+			<div class="alert alert-danger" role="alert">
+				Correct the error{{ form.errors|pluralize }} below.
+				{{ form.errors }}
+			</div>
+			</div>
+		</div>
+		{% endif %}
+
+		<div class="row">
+
 			<div class="col-sm-3">
 			{% block isGlobal %}{% endblock %}
 			{% block categories %}{% endblock %}
 			{% block instruments %}{% endblock %}
-	    	{% block years %}{% endblock %}
-	    	{% block months %}{% endblock %}
-	    	{% block calendar %}{% endblock %}
+			{% block years %}{% endblock %}
+			{% block months %}{% endblock %}
+			{% block calendar %}{% endblock %}
 			</div>
-			
+
 			<div class="col-sm-9">
 			{% block experiment_select %}{% endblock %}
 			{% block file_select %}{% endblock %}
 			{% block file_buttons %}{% endblock %}
 			{% block file_data %}{% endblock %}
 			</div>
-			
+
 		</div>
-	    <p></p>
-	    
-	    {% comment %}
-	    
-	    <div class="row">
-	    	<div class="col-sm-12">{% block download %}{% endblock %}</div>
-	    </div>
-	    <p></p>
-	    
-	    <div class="row">
-		    <div class="col-sm-12">{% block information %}{% endblock %}</div>
-	    </div>{% endcomment %}
-	    
-	    <p><hr></p>
-	
-	    <footer class="row">
-	        <div class="col-sm-6">
-	            <p>Madrigal database</p>
-	        </div>
-	        <div class="col-sm-6" style="text-align:right">
-	            <p>
-	            </p>
-	        </div>
-	    </footer>
-	
-	</div> <!-- container-fluid -->
-	
+	</main>
+
+	{% include "footer.html" %}
+	<div class="sr-only" aria-live="polite" id="mh-live"></div>
+
 	<script>
 	    $('[data-toggle="tooltip"]').tooltip();
 	    $('[data-toggle="tooltip"]').on('show.bs.tooltip', function() {
@@ -116,6 +78,5 @@
 	    $('.my-dropdown').dropdown();
 		$('.my-dropdown').tooltip();
 	</script>
-	
 </body>
 </html>
