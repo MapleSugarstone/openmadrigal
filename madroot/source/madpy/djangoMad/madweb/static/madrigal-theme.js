@@ -137,8 +137,13 @@
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
+      // Embedded frames and some browsers block the clipboard API
+      return navigator.clipboard.writeText(text).catch(function () { return copyWithSelection(text); });
     }
+    return copyWithSelection(text);
+  }
+
+  function copyWithSelection(text) {
     return new Promise(function (resolve, reject) {
       var area = document.createElement('textarea');
       area.value = text;
