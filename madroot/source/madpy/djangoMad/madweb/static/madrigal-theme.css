@@ -239,22 +239,7 @@ pre {
 
 .mh-menu-toggle:hover { background: var(--hover); }
 
-.mh-menu-toggle__icon {
-  position: relative;
-  width: 16px;
-  height: 12px;
-  border-top: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-}
-
-.mh-menu-toggle__icon::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 3px;
-  border-top: 2px solid currentColor;
-}
+.mh-menu-toggle__icon { flex: none; }
 
 .mh-nav {
   display: flex;
@@ -1357,6 +1342,193 @@ body > .dropdown-menu {
 
 @media (max-width: 899px) {
   .mh-footer__inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+/* ---------- Home page ---------- */
+
+.mh-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  gap: 48px;
+  align-items: start;
+  padding: 16px 0 32px;
+}
+
+.mh-hero__title {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  line-height: 1.2;
+}
+
+.mh-hero__lead {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.mh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.mh-bulk,
+.mh-note {
+  max-width: 60ch;
+  margin: 0 0 12px;
+}
+
+.mh-code {
+  padding: 20px 22px 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.mh-code__title {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.mh-code__intro {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.mh-code__block {
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.mh-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 4px 4px 4px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.mh-code__label {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mh-code pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+/* The negative offset keeps the focus ring inside the code block. */
+.mh-code pre:focus-visible { outline-offset: -3px; }
+
+.mh-code .mh-copy { padding: 3px 12px; font-size: 14px; line-height: 20px; }
+
+.mh-code__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+/* The top of the capital letters lines up with the top border of the Python panel. */
+@media (min-width: 1100px) {
+  .mh-hero__title { margin-top: -0.24em; }
+}
+
+/* The header switches to the Menu button at the same width. */
+@media (max-width: 1099px) {
+  .mh-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+
+  .mh-code {
+    max-width: 680px;
+    padding: 24px 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 559px) {
+  .mh-actions .btn { flex: 1 1 100%; white-space: normal; }
+}
+
+/* ---------- Data use and citation page ---------- */
+
+.mh-reading { max-width: 800px; }
+
+.mh-block {
+  padding: 28px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.mh-block__title {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+.mh-rules {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.mh-rules p,
+.mh-rules .text-success { color: var(--text); }
+
+.mh-cite {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.mh-cite__item {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mh-cite__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 4px 4px 4px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.mh-cite__label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mh-cite__text {
+  margin: 0;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* ---------- Form layout ---------- */

@@ -7,7 +7,7 @@
 		</a>
 
 		<button type="button" class="mh-menu-toggle" aria-controls="mh-nav" aria-expanded="false">
-			<span class="mh-menu-toggle__icon" aria-hidden="true"></span>Menu
+			<svg class="mh-menu-toggle__icon" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="2"/></svg>Menu
 		</button>
 
 		<nav id="mh-nav" class="mh-nav" aria-label="Main">
@@ -30,6 +30,10 @@
 						<li {{ ftp_active|safe }}><a href="{% url 'ftp' %}"{% if ftp_active %} aria-current="page"{% endif %}>
 							<span class="mh-menu__title">FTP-like access</span>
 							<span class="mh-menu__desc">Browse files by instrument, year, and data type.</span>
+						</a></li>
+						<li {{ data_use_active|safe }}><a href="{% url 'data_use' %}"{% if data_use_active %} aria-current="page"{% endif %}>
+							<span class="mh-menu__title">Data use and citation</span>
+							<span class="mh-menu__desc">Read the data use policy and learn how to cite Madrigal.</span>
 						</a></li>
 					</ul>
 				</li>

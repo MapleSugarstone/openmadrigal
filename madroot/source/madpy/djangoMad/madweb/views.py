@@ -71,10 +71,29 @@ def index(request):
     madWebObj = madrigal.ui.web.MadrigalWeb(madDB, request)
     siteName, siteList = madWebObj.getSiteInfo()
     rulesRoadHtml = madDB.getLocalRulesOfRoad()
+    # The site metadata page shows the same address in its Home URL column.
+    madSiteObj = madrigal.metadata.MadrigalSite(madDB)
+    siteServer = madSiteObj.getSiteServer(madDB.getSiteID())
+    if siteServer.find('http') == -1:
+        siteServer = 'http://' + siteServer
+    siteUrl = os.path.join(siteServer, madSiteObj.getSiteDocRoot(madDB.getSiteID())).rstrip('/')
     template_dict = {'home_active': 'class="active"', 'site_name': siteName, 'site_list': siteList,
+                     'site_url': siteUrl,
                      'rulesOfRoad':django.utils.safestring.mark_safe(rulesRoadHtml),
                      'bg_color': bg_color, 'welcome': welcome}
     return render(request, 'madweb/index.html', template_dict)
+
+
+def data_use(request):
+    """data_use shows the data use policy and how to cite Madrigal
+    """
+    madDB = madrigal.metadata.MadrigalDB()
+    madWebObj = madrigal.ui.web.MadrigalWeb(madDB, request)
+    siteName, siteList = madWebObj.getSiteInfo()
+    rulesRoadHtml = madDB.getLocalRulesOfRoad()
+    template_dict = {'data_use_active': 'class="active"', 'site_name': siteName, 'site_list': siteList,
+                     'rulesOfRoad': django.utils.safestring.mark_safe(rulesRoadHtml)}
+    return render(request, 'madweb/data_use.html', template_dict)
 
 
 @csrf_protect
@@ -3461,7 +3480,11 @@ def docs(request, name):
     if os.path.isdir(this_file):
         return(HttpResponse('<p>%s is a directory</p>' % (str(name))))
                                    
+    # navbar.html and footer.html need the site name and site list on every page.
+    madWebObj = madrigal.ui.web.MadrigalWeb(madDB, request)
+    siteName, siteList = madWebObj.getSiteInfo()
     return render(request, 'madweb/%s' % (name), {'bg_color': bg_color, 'siteSpecific': siteSpecific,
-                                                     'openmadrigal': openmadrigal})
+                                                     'openmadrigal': openmadrigal,
+                                                     'site_name': siteName, 'site_list': siteList})
 
     

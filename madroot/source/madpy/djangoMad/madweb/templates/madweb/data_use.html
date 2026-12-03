@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{# Rendered by madweb.views.data_use. #}
+
+{% block title %}Data use and citation | Madrigal database at {{site_name}}{% endblock %}
+
+{% block content %}
+<div class="mh-reading">
+	<div class="mh-pagehead">
+		<p class="mh-eyebrow">Using Madrigal data</p>
+		<h1 class="mh-title">Data use and citation</h1>
+		<p class="mh-lead">Before publishing work that uses Madrigal data, please read the data use policy. Be sure to cite the database and each file you use.</p>
+	</div>
+
+	<section class="mh-block" aria-labelledby="mh-policy-title">
+		<h2 class="mh-block__title" id="mh-policy-title">Data use policy</h2>
+		<div class="mh-rules">
+			{{ rulesOfRoad }}
+		</div>
+	</section>
+
+	<section class="mh-block" aria-labelledby="mh-cite-title">
+		<h2 class="mh-block__title" id="mh-cite-title">Cite Madrigal</h2>
+		<div class="mh-cite">
+			<div class="mh-cite__item">
+				<div class="mh-cite__bar">
+					<p class="mh-cite__label">The CEDAR Madrigal Database</p>
+					<button type="button" class="btn btn-default btn-sm mh-copy" data-copy-target="#mh-cite-db">
+						<span class="mh-copy__label mh-copy__label--idle">Copy<span class="sr-only"> database citation</span></span>
+						<span class="mh-copy__label mh-copy__label--done" aria-hidden="true">Copied</span>
+					</button>
+				</div>
+				<pre class="mh-cite__text" id="mh-cite-db">Rideout W., Cariglia K. CEDAR Madrigal Database URL: https://cedar.openmadrigal.org</pre>
+			</div>
+			<div class="mh-cite__item">
+				<div class="mh-cite__bar">
+					<p class="mh-cite__label">Madrigal server software</p>
+					<button type="button" class="btn btn-default btn-sm mh-copy" data-copy-target="#mh-cite-sw">
+						<span class="mh-copy__label mh-copy__label--idle">Copy<span class="sr-only"> software citation</span></span>
+						<span class="mh-copy__label mh-copy__label--done" aria-hidden="true">Copied</span>
+					</button>
+				</div>
+				<pre class="mh-cite__text" id="mh-cite-sw">Rideout W., Cariglia K. Openmadrigal URL: https://cedar.openmadrigal.org/openmadrigal</pre>
+			</div>
+		</div>
+		<p>Use the <strong>Cite this file</strong> button on the experiment page to cite one file. Follow the <a href="https://cedar.openmadrigal.org/docs/name/rt_python.html#globalCitation">global citation guide</a> to cite a group of files.</p>
+		<p>The CEDAR Madrigal database follows the FAIR principles. The FAIR principles require scientific data to be findable, accessible, interoperable, and reusable. <a href="https://cedar.openmadrigal.org/static/siteSpecific/Madrigal_FAIR.pdf">Madrigal and the FAIR principles (PDF)</a> explains how.</p>
+	</section>
+</div>
+{% endblock %}

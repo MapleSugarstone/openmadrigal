@@ -2,57 +2,64 @@
 
 {% comment %}
 	Written by Bill Rideout brideout@haystack.mit.edu
-	
+
 	Final template for Madrigal homepage
-	
+
 	$Id: index.html 7133 2020-07-02 13:16:56Z brideout $
 {% endcomment %}
 
 {% block title %}Madrigal database at {{site_name}}{% endblock %}
 
-
-
 {% block content %}
+<div class="mh-home">
 
-   <div class="well">
-    <center><h3>{{welcome}}</h3></center>
-    
-    <p>Madrigal is an upper atmospheric science database used by groups throughout the world.
-    Madrigal is a robust, World Wide Web based system capable of managing
-	and serving archival and real-time data, in a variety of formats, from
-	a wide range of upper atmospheric science instruments.
-	Data at each Madrigal site is locally 
-	controlled and can be updated at any time, but shared metadata between Madrigal
-	sites allow searching of all Madrigal sites at once from any Madrigal site.</p>
+	<section class="mh-hero" aria-labelledby="mh-welcome">
+		<div>
+			<h1 class="mh-hero__title" id="mh-welcome">{{ welcome }}</h1>
+			<p class="mh-hero__lead">Madrigal archives and provides real-time data from upper atmospheric science instruments worldwide. Search for an experiment to view, plot, or download its data.</p>
+			<div class="mh-actions">
+				<a class="btn btn-lg mh-btn-accent" href="{% url 'view_list' %}">List experiments</a>
+				<a class="btn btn-lg btn-default" href="{% url 'view_single' %}">Select single experiment</a>
+			</div>
+			<p class="mh-bulk">To download multiple experiments at once, use a <a href="{% url 'choose_script' %}">download command</a> or <a href="{% url 'ftp' %}">FTP-like access</a>.</p>
+			<p class="mh-note">No permission or password is required to access data. Madrigal will ask for your name, email, and affiliation before your first download. Please review the <a href="{% url 'data_use' %}">data use policy and citation guide</a> before publishing.</p>
+		</div>
 
-	<p>To see a list of all Madrigal sites, use the <i>Other Madrigal sites</i> pull down menu. 
-	Data can also be accessed
-	directly, using <a href="{% url 'docs' 'rt_contents.html' %}">APIs</a> which are available for several popular
-	programming languages (Matlab, python, and IDL). A Subversion archive of all Madrigal software and
-	documentation is available from the 
-	<a href="https://cedar.openmadrigal.org/openmadrigal">Open Madrigal</a> Web site.
-	The latest version of Madrigal and the remote API's may also be downloaded from there.</p>
-	
-	<p>The CEDAR Madrigal database architecture and implementation <a href="https://cedar.openmadrigal.org/static/siteSpecific/Madrigal_FAIR.pdf">meets and exceeds FAIR guiding principles</a> in all aspects.</p>
-	
-	<p>To cite the entire CEDAR Madrigal Database use:</p>
+		<section class="mh-code" aria-labelledby="mh-code-title">
+			<h2 class="mh-code__title" id="mh-code-title">Access data using Python</h2>
+			<p class="mh-code__intro">Install the Madrigal Python package, then connect to this site.</p>
+			<div class="mh-code__block">
+				<div class="mh-code__bar">
+					<span class="mh-code__label">Install</span>
+					<button type="button" class="btn btn-default mh-copy" data-copy-target="#mh-code-install">
+						<span class="mh-copy__label mh-copy__label--idle">Copy<span class="sr-only"> install command</span></span>
+						<span class="mh-copy__label mh-copy__label--done" aria-hidden="true">Copied</span>
+					</button>
+				</div>
+				<pre id="mh-code-install" tabindex="0">pip install madrigalWeb</pre>
+			</div>
+			<div class="mh-code__block">
+				<div class="mh-code__bar">
+					<span class="mh-code__label">Python</span>
+					<button type="button" class="btn btn-default mh-copy" data-copy-target="#mh-code-python">
+						<span class="mh-copy__label mh-copy__label--idle">Copy<span class="sr-only"> Python example</span></span>
+						<span class="mh-copy__label mh-copy__label--done" aria-hidden="true">Copied</span>
+					</button>
+				</div>
+				<pre id="mh-code-python" tabindex="0">from madrigalWeb.madrigalWeb import MadrigalData
 
-	<p><pre>Rideout W., Cariglia K. CEDAR Madrigal Database URL: https://cedar.openmadrigal.org</pre></p>
-
-	<p>To cite Madrigal server software use:</p>
-
-	<p><pre>Rideout W., Cariglia K. Openmadrigal URL: https://cedar.openmadrigal.org/openmadrigal</pre></p>
-
-	<p>To cite individual files, see the <strong>Cite this file</strong> button on each experiment page.  To cite groups of files,
-	see the <a href="https://cedar.openmadrigal.org/docs/name/rt_python.html#globalCitation">Global Citation documentation</a></p>
+madrigalObj = MadrigalData("{{ site_url }}")
+instList = madrigalObj.getAllInstruments()</pre>
+			</div>
+			<ul class="mh-code__links">
+				<li><a href="{% url 'docs' 'rt_python.html' %}">Python guide</a></li>
+				<li><a href="{% url 'docs' 'rt_matlab.html' %}">MATLAB guide</a></li>
+				<li><a href="{% url 'docs' 'rt_idl.html' %}">IDL guide</a></li>
+				<li><a href="{% url 'docs' 'rt_contents.html' %}">All APIs</a></li>
+			</ul>
+		</section>
+	</section>
 
 	<!-- This html comment exists simply to support the old remote API's: "/accessData.cgi -->
 </div>
-{% endblock %}
-
-
-{% block footer %}
-	    <footer class="row">
-	        <p class="text-success">{{rulesOfRoad}}</p>
-	    </footer>
 {% endblock %}
