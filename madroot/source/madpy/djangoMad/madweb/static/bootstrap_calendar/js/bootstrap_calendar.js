@@ -215,7 +215,7 @@ $.fn.calendar = function(options) {
         }
                 
         function showDaysOfMonth(month, year){
-        	var HtmlSelectMonths='<select ">';
+        	var HtmlSelectMonths='<select aria-label="Month shown">';
         	for (i=0;i<=selectedMonths.length;i++){
         		if (selectedMonths[i] != undefined ){
         			if (selectedMonthsNumbers[i].charAt(0)=="0"){

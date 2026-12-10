@@ -31,14 +31,14 @@
 
 	//categoryArr holds an array of category objects
 	var categoryArr = new Array();
-		categoryArr[0]=new Category("All Instrument Types", 0);
+		categoryArr[0]=new Category("All instrument categories", 0);
 		{% for category in categoryList %}
 		categoryArr[{{forloop.counter}}] = new Category("{{category.0}}", {{category.1}}, {{category.2}});
 		{% endfor %}
 
 	//instArr holds an array of instrument objects
 	var instArr = new Array();
-		instArr[0]=new Instrument("All Instruments", 0, 0, 0, 0, 0, 0);
+		instArr[0]=new Instrument("All instruments", 0, 0, 0, 0, 0, 0);
 		{% for instrument in instrumentList %}
 		instArr[{{forloop.counter}}] = new Instrument("{{instrument.0}}", {{instrument.1}}, {{instrument.2}}, {{instrument.3}}, {{instrument.4}}, {{instrument.5}}, {{instrument.6}});
 		{% endfor %}
@@ -88,8 +88,7 @@
 	    var items = start_date_0.split("-");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal start date ' +  start_date_0);
-		    return(false);
+		    return madrigalForms.error('#id_start_date_0', 'Enter the start date as YYYY-MM-DD, for example 2020-01-31.');
 		}
 		
 		// simple date check
@@ -98,21 +97,18 @@
 		var day = parseInt(items[2]);
 		if (!checkYearMonthDay(year, month, day))
 		{
-		    alert('Illegal start date ' +  start_date_0);
-		    return(false);
+		    return madrigalForms.error('#id_start_date_0', 'Enter a start date that exists, for example 2020-01-31.');
 		}
 		
 		items = start_date_1.split(":");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal start time ' +  start_date_1);
-		    return(false);
+		    return madrigalForms.error('#id_start_date_1', 'Enter the start time as HH:MM:SS, for example 00:00:00.');
 		}
 		items = end_date_0.split("-");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal end date ' +  end_date_0);
-		    return(false);
+		    return madrigalForms.error('#id_end_date_0', 'Enter the end date as YYYY-MM-DD, for example 2020-12-31.');
 		}
 		
 		// simple date check
@@ -121,15 +117,13 @@
 		day = parseInt(items[2]);
 		if (!checkYearMonthDay(year, month, day))
 		{
-		    alert('Illegal end date ' +  end_date_0);
-		    return(false);
+		    return madrigalForms.error('#id_end_date_0', 'Enter an end date that exists, for example 2020-12-31.');
 		}
 		
 		items = end_date_1.split(":");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal end time ' +  end_date_1);
-		    return(false);
+		    return madrigalForms.error('#id_end_date_1', 'Enter the end time as HH:MM:SS, for example 23:59:59.');
 		}
 	    
 	    
@@ -142,37 +136,31 @@
 		}
 		if (instSelectArr.length == 0)
 		{
-		    alert('Please select at least one instrument');
-		    return(false);
+		    return madrigalForms.error('#id_instruments', 'Select at least one instrument.');
 		}
 		    
 		//start_date and end_date
 		js_start_date = new Date(start_date_0 + 'T' + start_date_1 + 'Z');
 		if (isNaN(js_start_date))
 		{
-		    alert('Illegal start date: ' + start_date_0 + ' ' + start_date_1);
-		    return(false);
+		    return madrigalForms.error('#id_start_date_0', 'Enter a start date and time that exists, for example 2020-01-31 00:00:00.');
 		}
 		if (js_start_date.getFullYear() < 1949)
 		{
-		    alert('Start year must be 1950 or later, not ' + js_start_date);
-		    return(false);
+		    return madrigalForms.error('#id_start_date_0', 'Enter a start date in 1949 or later.');
 		}
 		js_end_date = new Date(end_date_0 + 'T' + end_date_1 + 'Z');
 		if (isNaN(js_end_date))
 		{
-		    alert('Illegal end date: ' + end_date_0 + ' ' + end_date_1);
-		    return(false);
+		    return madrigalForms.error('#id_end_date_0', 'Enter an end date and time that exists, for example 2020-12-31 23:59:59.');
 		}
 		if (js_end_date.getFullYear() < 1949)
 		{
-		    alert('End year must be 1950 or later, not ' + js_end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date_0', 'Enter an end date in 1949 or later.');
 		}
 		if (js_start_date > js_end_date)
 		{
-		    alert('Start date ' + start_date_0 + ' ' + start_date_1 + ' is later than end date ' + end_date_0 + ' ' + end_date_1);
-		    return(false);
+		    return madrigalForms.error('#id_end_date_0', 'Enter an end date and time after the start date and time.');
 		}
 
 		return true;
@@ -195,7 +183,7 @@
 	    }
 
 		// sort category list before rebuilding
-		categoryArr.sort((a, b) => a.name.localeCompare(b.name));
+		categoryArr.sort((a, b) => (a.catId != 0) - (b.catId != 0) || a.name.localeCompare(b.name));
 
 	    // reset all selections
 	    madForm.categories.options.length = 0;
@@ -236,7 +224,7 @@
 		}
 
 		// sort instrument list before rebuilding
-		instArr.sort((a, b) => a.name.localeCompare(b.name));
+		instArr.sort((a, b) => (a.instId != 0) - (b.instId != 0) || a.name.localeCompare(b.name));
 		
 		// rebuild instruments list
 		madForm.instruments.options.length = 0;
@@ -292,20 +280,19 @@
 			// scroll to the top of instruments
 			$('#id_instruments').scrollTop(0)
 		}
-		
+
+		// A search needs at least one instrument, so fall back to All instruments.
+		if (madForm.instruments.selectedIndex == -1 && madForm.instruments.options.length > 0 && madForm.instruments.options[0].value == '0')
+			madForm.instruments.options[0].selected = true;
 	}
 
 	
 
+	// The form's onsubmit calls this. The form submits only when it returns true.
 	function listExperiments(madForm)
 	{
-		if (!validateFilter(madForm))
-		{
-		    madForm.action = '';
-			return false;
-		}
-		madForm.action = "{% url 'list_experiments' %}";
-		madForm.submit();
+		madrigalForms.clear(madForm);
+		return validateFilter(madForm);
 	}
 
 
