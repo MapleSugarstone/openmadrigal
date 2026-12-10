@@ -1,0 +1,7 @@
+{% comment %}
+	Renders one set of radio buttons with a legend.
+{% endcomment %}
+<fieldset class="mh-radios">
+	<legend>{{ legend }}</legend>
+	{% for radio in field %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}{{ radio.choice_label }}</label>{% endfor %}
+</fieldset>

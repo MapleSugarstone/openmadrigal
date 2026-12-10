@@ -2,158 +2,141 @@
 
 {% comment %}
 	Written by Bill Rideout brideout@haystack.mit.edu
-	
+
 	Base template for Madrigal download advanced script interface
-	
+
 	$Id: download_advanced_script.html 6383 2017-12-18 20:33:09Z brideout $
 {% endcomment %}
 
-{% block title %}Create download advanced script{% endblock %}
+{% block title %}Generate command to download selected parameters{% endblock %}
 
 {% block extra_head %}
     {% include "madweb/generate_download_advanced_javascript.html" %}
 {% endblock %}
 
-{% block content %}	
-    <center><h4>Create a script command to download Madrigal data with selected parameters and filters</h4></center>
-	
-	<div class="row">
-	<form id="id_form">
-	
-		<div class="col-sm-6">
-			<div class="col-md-12">
-				{{ form.categories.label }}<br>
-				{{ form.categories }}
-				<p></p>
-			</div> <!-- end subdivide -->
-			<div class="col-md-12">
-				{{ form.instruments.label }}&nbsp;&nbsp;<i>(Year range shows data available):</i><br>
-				{{ form.instruments }}
-			</div> <!-- end subdivide -->
-			<div class="col-md-12">
-			    <p></p>
-				{{ form.format_select.label }}
-				{{ form.format_select }}
-			</div> <!-- end subdivide -->
-			<div class="col-md-12">
-			    <p></p>
-				{{ form.directory_select.label }}
-				{{ form.directory_select }}
-			</div> <!-- end subdivide -->
-			<div class="col-md-12">
-			    <p></p>
-				{{ form.language_select.label }}
-				{{ form.language_select }}
-			</div> <!-- end subdivide -->
-			
-		</div>
-		
-		<div class="col-sm-6">
-			<div class="col-md-12">
-				{{ form.start_date.label }}<br>
-				{{ form.start_date }}
-			    <p></p>
-			</div> <!-- end subdivide -->
-			<div class="col-md-12">
-				{{ form.end_date.label }}<br>
-				{{ form.end_date }}
-			    <p></p>
-			</div> <!-- end subdivide -->
-			
-		</div>
-	
-	</div> <!-- class=row -->
-	
-	<div class="panel-group" id="accordion">
-		<div class="panel panel-primary">
-			<div class="panel-heading">
-				<h3 class="panel-title">
-					<a href="#parameter_panel" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">Select parameters (required) <span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></a>
-				</h3>
-			</div> <!-- end panel-heading -->
-			<div id="parameter_panel" class="panel-collapse collapse">
-				<div class="panel-body">
-				
-				<div class="row">
-				
-					<div id="id_parms_div">
-						<p><strong>Please select an instrument above first to see possible parameters available with that instrument</strong></p>
-					</div><!-- end id_parms_div -->
-				    
-				</div> <!-- class=row -->
-				
-				</div> <!-- end panel-body -->
-			</div> <!-- end panel-collapse -->
-		</div> <!-- end panel-primary -->
-		
-		<div class="panel panel-primary">
-		<div class="panel-heading">
-				<h3 class="panel-title">
-					<a href="#optional_panel" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">Optional filters: kinds of data, filter by parm, experiment names, etc <span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></a>
-				</h3>
-			</div> <!-- end panel-heading -->
-			<div id="optional_panel" class="panel-collapse collapse">
-				<div class="panel-body">
-				
-				<div class="row">
-				
-					<div class="col-sm-6">
-					    {{ form.kindat_select.label }}<br>
-						{{ form.kindat_select }}
-					</div>
-					
-					<div class="col-sm-3">
-						<a data-toggle="tooltip" data-original-title="To filter by experiment name, enter all or part of an experiment name (case insensitive, do not use wildcards).  Leave blank for all experiment names." data-placement="bottom">Filter experiments by name: </a>
-						{{ form.expName }}
-					</div>
-					
-					<div class="col-sm-3">
-						<a data-toggle="tooltip" data-original-title="To filter by file description string, enter all or part of a file description string (case insensitive, do not use wildcards).  Leave blank for all files." data-placement="bottom">Filter files by description: </a>
-						{{ form.fileDesc }}
-					</div>
-				    
-				</div> <!-- class=row -->
-				
-				<p></p><p><i> Select data from only a part of the year by changing the values below:</i></p>
-				
-				<div class="row">
-			
-					<div class="col-sm-6">
-					   Optional seasonal start day/month: {{ form.seasonalStartDay }} {{ form.seasonalStartMonth }} 
-					</div>
-					
-					<div class="col-sm-6">
-					   Optional seasonal end day/month: {{ form.seasonalEndDay }} {{ form.seasonalEndMonth }} 
-					</div>
-				    
-				</div> <!-- class=row -->
-				
-				<p></p><p><i> Add optional filters based on parameter values below:</i></p>
-				
-				<div class="row">
-				
-					<div id="id_parms_filters_div">
-						<p><strong>Please select an instrument above first to see parameter filters<strong></p>
-					</div><!-- end id_parms_filters_div -->
-				    
-				</div> <!-- class=row -->
-				
-				</div> <!-- end panel-body -->
-			</div> <!-- end panel-collapse -->
-		</div> <!-- end panel-primary -->
-		
-	</div> <!-- end panel-group -->
-	
-	<div> <!-- button div -->
-    <center>
-        <button  type="button" class="btn btn-primary"  data-toggle="tooltip" data-original-title="Click this button to generate the needed command in the language of your choice." data-placement="bottom" onclick="generateCommand(this.form)">Generate command</button>
-    </center>
+{% block content %}
+<div class="mh-search mh-search--wide">
+	<div class="mh-pagehead">
+		<h1 class="mh-title">Generate command to download selected parameters</h1>
+		<p class="mh-lead">Select an instrument, date range, and parameters. Madrigal generates a command that downloads only those parameters, including any filters you add.</p>
 	</div>
-	
+
+	<form id="id_form" class="mh-form" novalidate onsubmit="generateCommand(this); return false;">
+	<div class="mh-form-grid">
+		<div class="mh-form-main">
+
+		<fieldset>
+			<legend>Instrument</legend>
+			<div class="mh-columns">
+				<div class="form-group">
+					<label for="id_categories">Instrument category <span class="mh-optional">(optional)</span></label>
+					<p class="mh-hint" id="id_categories_hint">Select a category to filter the instrument list.</p>
+					{{ form.categories }}
+				</div>
+				<div class="form-group">
+					<label for="id_instruments">Instrument</label>
+					<p class="mh-hint" id="id_instruments_hint">The years after each name show when data is available.</p>
+					{{ form.instruments }}
+				</div>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend>Dates</legend>
+			<div class="mh-date">
+				<div class="form-group">
+					<label for="id_start_date">Start date <span class="mh-optional">YYYY-MM-DD</span></label>
+					<input type="text" class="form-control" name="start_date" id="id_start_date" value="{{ form.start_date.value|date:'Y-m-d' }}" inputmode="numeric" autocomplete="off" aria-required="true">
+				</div>
+				<div class="form-group">
+					<label for="id_end_date">End date <span class="mh-optional">YYYY-MM-DD</span></label>
+					<input type="text" class="form-control" name="end_date" id="id_end_date" value="{{ form.end_date.value|date:'Y-m-d' }}" inputmode="numeric" autocomplete="off" aria-required="true">
+				</div>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend>Parameters</legend>
+			<div id="id_parms_div">
+				<p class="mh-hint">Select an instrument to see its parameters.</p>
+			</div>
+		</fieldset>
+
+
+		<details class="mh-details">
+			<summary>Filters <span class="mh-optional">(optional)</span></summary>
+			<div class="mh-details__body">
+				<div class="form-group">
+					<label for="id_kindat_select">Kinds of data</label>
+					<p class="mh-hint" id="id_kindat_select_hint">Hold Ctrl or Command to select multiple items.</p>
+					{{ form.kindat_select }}
+				</div>
+				<div class="mh-columns">
+					<div class="form-group">
+						<label for="id_expName">Experiment name contains</label>
+						<input type="text" class="form-control" name="expName" id="id_expName" maxlength="256" aria-describedby="id_expName_hint">
+						<p class="help-block" id="id_expName_hint">Leave blank for all experiments. Case is ignored, and * isn't a wildcard.</p>
+					</div>
+					<div class="form-group">
+						<label for="id_fileDesc">File description contains</label>
+						<input type="text" class="form-control" name="fileDesc" id="id_fileDesc" maxlength="256" aria-describedby="id_fileDesc_hint">
+						<p class="help-block" id="id_fileDesc_hint">Leave blank for all files. Case is ignored, and * isn't a wildcard.</p>
+					</div>
+				</div>
+
+				<fieldset>
+					<legend>Part of the year</legend>
+					<p class="mh-hint">Download data between these days each year.</p>
+					<div class="mh-date">
+						<div class="form-group">
+							<label for="id_seasonalStartDay">Start day</label>
+							{{ form.seasonalStartDay }}
+						</div>
+						<div class="form-group">
+							<label for="id_seasonalStartMonth">Start month</label>
+							{{ form.seasonalStartMonth }}
+						</div>
+						<div class="form-group">
+							<label for="id_seasonalEndDay">End day</label>
+							{{ form.seasonalEndDay }}
+						</div>
+						<div class="form-group">
+							<label for="id_seasonalEndMonth">End month</label>
+							{{ form.seasonalEndMonth }}
+						</div>
+					</div>
+				</fieldset>
+
+				<fieldset>
+					<legend>Parameter limits</legend>
+					<div id="id_parms_filters_div">
+						<p class="mh-hint">Select an instrument to filter the data by its parameters.</p>
+					</div>
+				</fieldset>
+			</div>
+		</details>
+
+		</div>
+		<div class="mh-form-side">
+
+		<fieldset>
+			<legend>Output</legend>
+			{% include "madweb/radio_group.html" with field=form.format_select legend="File format" %}
+			{% include "madweb/radio_group.html" with field=form.directory_select legend="Save ASCII results as" %}
+			{% include "madweb/radio_group.html" with field=form.language_select legend="Command language" %}
+		</fieldset>
+
+		<div class="mh-form-actions">
+			<button type="submit" class="btn btn-lg btn-primary">Generate command</button>
+		</div>
+
+		</div>
+	</div>
 	</form>
-	
-	<br>
-	<div><pre id="script_output"></pre></div>
-	
-	</div> <!-- container-fluid -->
+
+	<section class="mh-output" aria-labelledby="mh-output-title" hidden>
+		<h2 class="mh-block__title" id="mh-output-title" tabindex="-1">Command</h2>
+		<pre id="script_output"></pre>
+	</section>
+</div>
 {% endblock %}

@@ -8,28 +8,50 @@
 	$Id: register.html 7650 2024-06-25 19:47:06Z brideout $
 {% endcomment %}
 
-{% block title %}Madrigal Database{% endblock %}
+
+{% block title %}{% if form.errors %}Error: {% endif %}Enter your details | {{ site_name }} Madrigal database{% endblock %}
 
 {% block content %}
-		<p><strong>Please enter your name,
-		email, and affiliation below. The server will retain this information
-		for logging and error reporting purposes, including reporting usage to the instrument PI.
-		This information will be saved as a
-		cookie on your browser, so these fields need only be filled in
-		once. No password is required.</strong></p>
+<div class="mh-narrow">
+	<div class="mh-pagehead">
+		<h1 class="mh-title">Enter your details to access data</h1>
+		<p class="mh-lead">Madrigal uses your name, email, and affiliation to log downloads, report errors, and notify instrument principal investigators about who is using their data.</p>
+	</div>
 
-		{% if form.errors %}
-		    <p class="alert alert-danger" role="alert">
-			Please correct the error{{ form.errors|pluralize }} below.</p>
-		{% endif %}
+	{% if form.errors %}
+	<div class="alert alert-danger" role="alert">
+		<p class="mh-error">Correct the error{{ form.errors|pluralize }} below.</p>
+		<ul>
+			{% if form.user_fullname.errors %}<li><a href="#id_user_fullname">Full name</a></li>{% endif %}
+			{% if form.user_email.errors %}<li><a href="#id_user_email">Email</a></li>{% endif %}
+			{% if form.user_affiliation.errors %}<li><a href="#id_user_affiliation">Affiliation</a></li>{% endif %}
+		</ul>
+	</div>
+	{% endif %}
 
-		<form method="get">
-		<table class="table table-bordered table-condensed">
-			{{ form.as_table }}
-		</table>
-		<p>I consent to storing this information on the Madrigal server. Contact {{contact_email}} in case of questions.</p>
+	<form method="get" class="mh-form">
+		<p>All fields are required.</p>
+		<div class="form-group{% if form.user_fullname.errors %} has-error{% endif %}">
+			<label for="id_user_fullname">Full name</label>
+			<input type="text" class="form-control" name="user_fullname" id="id_user_fullname" value="{{ form.user_fullname.value|default_if_none:'' }}" minlength="2" maxlength="256" autocomplete="name" required{% if form.user_fullname.errors %} aria-invalid="true" aria-describedby="id_user_fullname_error"{% endif %}>
+			{% if form.user_fullname.errors %}<p class="help-block mh-error" id="id_user_fullname_error">{% for error in form.user_fullname.errors %}{{ error }} {% endfor %}</p>{% endif %}
+		</div>
+		<div class="form-group{% if form.user_email.errors %} has-error{% endif %}">
+			<label for="id_user_email">Email</label>
+			<input type="email" class="form-control" name="user_email" id="id_user_email" value="{{ form.user_email.value|default_if_none:'' }}" autocomplete="email" required{% if form.user_email.errors %} aria-invalid="true" aria-describedby="id_user_email_error"{% endif %}>
+			{% if form.user_email.errors %}<p class="help-block mh-error" id="id_user_email_error">{% for error in form.user_email.errors %}{{ error }} {% endfor %}</p>{% endif %}
+		</div>
+		<div class="form-group{% if form.user_affiliation.errors %} has-error{% endif %}">
+			<label for="id_user_affiliation">Affiliation</label>
+			<input type="text" class="form-control" name="user_affiliation" id="id_user_affiliation" value="{{ form.user_affiliation.value|default_if_none:'' }}" minlength="2" maxlength="256" autocomplete="organization" required aria-describedby="id_user_affiliation_help{% if form.user_affiliation.errors %} id_user_affiliation_error{% endif %}"{% if form.user_affiliation.errors %} aria-invalid="true"{% endif %}>
+			<p class="help-block" id="id_user_affiliation_help">University, company, or organization. Type "None" if not applicable.</p>
+			{% if form.user_affiliation.errors %}<p class="help-block mh-error" id="id_user_affiliation_error">{% for error in form.user_affiliation.errors %}{{ error }} {% endfor %}</p>{% endif %}
+		</div>
+
 		<input type="hidden" id="redirect" name="redirect" value="{{ redirect }}">
 
-		<p class="text-center"><input class="btn btn-primary" value="Submit" type="submit"></p>
-		</form>
+		<p class="mh-consent">Selecting Continue stores these details on the Madrigal server and as cookies in your browser. Email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> for questions.</p>
+		<button type="submit" class="btn btn-lg btn-primary">Continue</button>
+	</form>
+</div>
 {% endblock %}

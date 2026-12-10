@@ -2,9 +2,9 @@
 
 {% comment %}
 	Written by Bill Rideout brideout@haystack.mit.edu
-	
+
 	Base template for Madrigal list experiment web interface
-	
+
 	$Id: list.html 5315 2015-09-25 16:52:18Z brideout $
 {% endcomment %}
 
@@ -13,56 +13,79 @@
 {% block extra_head %}
     {% include "madweb/list_script.html" %}
 {% endblock %}
-  
-{% block content %}
-	<center><h4>List Madrigal experiments</h4></center>
-	
-	<div class="row">
-	<form name="id_list">
-		
-		<div class="col-sm-6">
-			<div class="col-md-12" id="isGlobal">
-				{{ form.isGlobal.label }} {{ form.isGlobal }}
-				<p></p>
-			</div> <!-- end subdivide -->
-			<div class="col-md-12" id="categories">
-				{{ form.categories.label }}<br>
-				{{ form.categories }}
-				<p></p>
-			</div> <!-- end subdivide -->
-			<div class="col-md-12" id="instruments">
-				{{ form.instruments.label }}&nbsp;&nbsp;<i>(Year range shows data available):</i><br>
-				{{ form.instruments }}
-			</div> <!-- end subdivide -->
-		</div>
-		
-		<div class="col-sm-6">
-		    <div class="col-md-12" id="showDefault">
-				{{ form.showDefault.label }} {{ form.showDefault }}
-				<p></p>
-			</div> <!-- end subdivide -->
-			<div class="col-md-12" id="start_date">
-				{{ form.start_date.label }}<br>
-				{{ form.start_date }}
-			    <p></p>
-			</div> <!-- end subdivide -->
-			<div class="col-md-12" id="end_date">
-				{{ form.end_date.label }}<br>
-				{{ form.end_date }}
-			    <p></p>
-			</div> <!-- end subdivide -->
-		
-		</div>
-		
 
+{% block content %}
+<div class="mh-search mh-search--wide">
+	<div class="mh-pagehead">
+		<h1 class="mh-title">List experiments</h1>
+		<p class="mh-lead">Select instruments and a date range. Madrigal lists all matching experiments.</p>
 	</div>
-	
-	<div> <!-- button div -->
-	<p></p>
-    <center>
-        <button class="btn btn-primary" id="list_button" data-toggle="tooltip" data-original-title="Click this button to list selected experiments." data-placement="bottom" onclick="listExperiments(this.form)">List experiments</button>
-    </center>
+
+	{# list_experiments reads these field names from the query string. #}
+	<form id="id_list" name="id_list" class="mh-form" action="{% url 'list_experiments' %}" method="get" novalidate onsubmit="return listExperiments(this)">
+	<div class="mh-form-grid">
+		<div class="mh-form-main">
+
+		<fieldset>
+			<legend>Instruments</legend>
+			<div class="form-group mh-check">
+				<label for="id_isGlobal">{{ form.isGlobal }}Search all Madrigal sites</label>
+			</div>
+			<div class="mh-columns">
+				<div class="form-group">
+					<label for="id_categories">Instrument categories</label>
+					<p class="mh-hint" id="id_categories_hint">Select categories to narrow down the instrument list. Hold Ctrl or Command to select multiple categories.</p>
+					{{ form.categories }}
+				</div>
+				<div class="form-group">
+					<label for="id_instruments">Instruments</label>
+					<p class="mh-hint" id="id_instruments_hint">Years listed after each name indicate data availability. Hold Ctrl or Command to select multiple entries.</p>
+					{{ form.instruments }}
+				</div>
+			</div>
+		</fieldset>
+
+		</div>
+		<div class="mh-form-side">
+
+		<fieldset>
+			<legend>Dates</legend>
+			<p class="mh-hint" id="id_dates_hint">Madrigal lists experiments between these dates in UT.</p>
+			<div class="mh-date">
+				<div class="form-group">
+					<label for="id_start_date_0">Start date <span class="mh-optional">YYYY-MM-DD</span></label>
+					<input type="text" class="form-control" name="start_date_0" id="id_start_date_0" value="{{ form.start_date.value|date:'Y-m-d' }}" inputmode="numeric" autocomplete="off" aria-required="true" aria-describedby="id_dates_hint">
+				</div>
+				<div class="form-group">
+					<label for="id_start_date_1">Start time <span class="mh-optional">HH:MM:SS</span></label>
+					<input type="text" class="form-control" name="start_date_1" id="id_start_date_1" value="{{ form.start_date.value|date:'H:i:s' }}" inputmode="numeric" autocomplete="off" aria-required="true">
+				</div>
+			</div>
+			<div class="mh-date">
+				<div class="form-group">
+					<label for="id_end_date_0">End date <span class="mh-optional">YYYY-MM-DD</span></label>
+					<input type="text" class="form-control" name="end_date_0" id="id_end_date_0" value="{{ form.end_date.value|date:'Y-m-d' }}" inputmode="numeric" autocomplete="off" aria-required="true" aria-describedby="id_dates_hint">
+				</div>
+				<div class="form-group">
+					<label for="id_end_date_1">End time <span class="mh-optional">HH:MM:SS</span></label>
+					<input type="text" class="form-control" name="end_date_1" id="id_end_date_1" value="{{ form.end_date.value|date:'H:i:s' }}" inputmode="numeric" autocomplete="off" aria-required="true">
+				</div>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend>Files</legend>
+			<div class="form-group mh-check">
+				<label for="id_showDefault">{{ form.showDefault }}Show only default files</label>
+			</div>
+		</fieldset>
+
+		<div class="mh-form-actions">
+			<button type="submit" class="btn btn-lg btn-primary" id="list_button">List experiments</button>
+		</div>
+
+		</div>
 	</div>
-	
 	</form>
+</div>
 {% endblock %}

@@ -173,4 +173,52 @@
       announce('Copy failed. Please select the text and copy it manually.');
     });
   });
+
+  function clearErrors(form) {
+    var notes = form.querySelectorAll('[data-mh-error]');
+    for (var i = 0; i < notes.length; i++) notes[i].parentNode.removeChild(notes[i]);
+    var groups = form.querySelectorAll('.has-error');
+    for (var j = 0; j < groups.length; j++) groups[j].classList.remove('has-error');
+    var fields = form.querySelectorAll('[aria-invalid="true"]');
+    for (var k = 0; k < fields.length; k++) {
+      var field = fields[k];
+      field.removeAttribute('aria-invalid');
+      if (field.getAttribute('data-mh-describedby')) {
+        field.setAttribute('aria-describedby', field.getAttribute('data-mh-describedby'));
+      } else {
+        field.removeAttribute('aria-describedby');
+      }
+      field.removeAttribute('data-mh-describedby');
+    }
+  }
+
+  // Displays a message below the field, adds it to the field's aria-describedby, and moves focus to the field.
+  function showError(field, message) {
+    if (typeof field === 'string') field = document.querySelector(field);
+    if (!field) {
+      announce(message);
+      return false;
+    }
+    var form = field.form || field.closest('form');
+    if (form) clearErrors(form);
+    var group = field.closest('.form-group') || field.parentNode;
+    var note = document.createElement('p');
+    note.className = 'mh-error';
+    note.id = (field.id || field.name) + '_error';
+    note.setAttribute('data-mh-error', '');
+    note.textContent = message;
+    group.classList.add('has-error');
+    group.appendChild(note);
+    var describedBy = field.getAttribute('aria-describedby') || '';
+    field.setAttribute('data-mh-describedby', describedBy);
+    field.setAttribute('aria-describedby', (describedBy + ' ' + note.id).trim());
+    field.setAttribute('aria-invalid', 'true');
+    var details = field.closest('details');
+    if (details) details.open = true;
+    field.focus();
+    announce(message);
+    return false;
+  }
+
+  window.madrigalForms = { error: showError, clear: clearErrors };
 })();

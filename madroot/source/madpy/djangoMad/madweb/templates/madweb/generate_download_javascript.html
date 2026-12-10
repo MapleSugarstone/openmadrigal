@@ -109,13 +109,11 @@
 		}
 		if (instSelectArr.length != 1)
 		{
-		    alert('Please select one instrument');
-		    return(false);
+		    return madrigalForms.error('#id_instruments', 'Select an instrument.');
 		}
 		if (instSelectArr[0] == 0)
 		{
-			alert('Please select one particular instrument');
-		    return(false);
+			return madrigalForms.error('#id_instruments', 'Select an instrument.');
 		}
 		
 		url += '&instruments=' + instSelectArr[0];
@@ -126,15 +124,13 @@
 	    var items = start_date.split("-");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal start date ' +  start_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter the start date as YYYY-MM-DD, for example 2020-01-31.');
 		}
 		
 		// verify not too long
 		if (start_date.length > 10)
 		{
-		    alert('Illegal start date ' +  start_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter the start date as YYYY-MM-DD, for example 2020-01-31.');
 		}
 		
 		// simple date check
@@ -143,22 +139,19 @@
 		var day = parseInt(items[2]);
 		if (!checkYearMonthDay(year, month, day))
 		{
-		    alert('Illegal start date ' +  start_date);
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter a start date that exists, for example 2020-01-31.');
 		}
 		
 		items = end_date.split("-");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal end date ' +  end_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter the end date as YYYY-MM-DD, for example 2020-12-31.');
 		}
 		
 		// verify not too long
 		if (end_date.length > 10)
 		{
-		    alert('Illegal end date ' +  end_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter the end date as YYYY-MM-DD, for example 2020-12-31.');
 		}
 		
 		// simple date check
@@ -167,26 +160,22 @@
 		day = parseInt(items[2]);
 		if (!checkYearMonthDay(year, month, day))
 		{
-		    alert('Illegal end date ' +  end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter an end date that exists, for example 2020-12-31.');
 		}
 		    
 		js_start_date = new Date(start_date);
 		if (isNaN(js_start_date))
 		{
-		    alert('Illegal start date: ' + start_date);
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter a start date that exists, for example 2020-01-31.');
 		}
 		js_end_date = new Date(end_date);
 		if (isNaN(js_end_date))
 		{
-		    alert('Illegal end date: ' + end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter an end date that exists, for example 2020-12-31.');
 		}
 		if (js_start_date > js_end_date)
 		{
-		    alert('Start date ' + start_date + ' is later than end date ' + end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter an end date on or after the start date.');
 		}
 		
 		// format
@@ -238,6 +227,7 @@
 		
 		// rebuild instruments list
 		madForm.instruments.options.length = 0;
+		madForm.instruments.options[0] = new Option('Select an instrument:', '0', false, true);
 		for(var count = 0; count < instArr.length; count++)
 		{
 
@@ -320,9 +310,13 @@
 		{
 			return false;
 		}
+		madrigalForms.clear(madForm);
 		$("#script_output").empty();
 		var url = '{% url 'generate_download_files_script' %}' + '?' + query_str;
-		$("#script_output").load(url);
+		$("#script_output").load(url, function () {
+			$(".mh-output").prop("hidden", false);
+			$("#mh-output-title").focus();
+		});
 	}
 
 

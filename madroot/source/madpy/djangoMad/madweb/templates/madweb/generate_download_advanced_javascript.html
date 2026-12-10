@@ -108,13 +108,11 @@
 		}
 		if (instSelectArr.length != 1)
 		{
-		    alert('Please select one instrument');
-		    return(false);
+		    return madrigalForms.error('#id_instruments', 'Select an instrument.');
 		}
 		if (instSelectArr[0] == 0)
 		{
-			alert('Please select one particular instrument');
-		    return(false);
+			return madrigalForms.error('#id_instruments', 'Select an instrument.');
 		}
 		
 		url += '&instruments=' + instSelectArr[0];
@@ -125,15 +123,13 @@
 	    var items = start_date.split("-");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal start date ' +  start_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter the start date as YYYY-MM-DD, for example 2020-01-31.');
 		}
 		
 		// verify not too long
 		if (start_date.length > 10)
 		{
-		    alert('Illegal start date ' +  start_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter the start date as YYYY-MM-DD, for example 2020-01-31.');
 		}
 		
 		// simple date check
@@ -142,22 +138,19 @@
 		var day = parseInt(items[2]);
 		if (!checkYearMonthDay(year, month, day))
 		{
-		    alert('Illegal start date ' +  start_date);
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter a start date that exists, for example 2020-01-31.');
 		}
 		
 		items = end_date.split("-");
 	    if (items.length != 3)
 	    {
-		    alert('Illegal end date ' +  end_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter the end date as YYYY-MM-DD, for example 2020-12-31.');
 		}
 		
 		// verify not too long
 		if (end_date.length > 10)
 		{
-		    alert('Illegal end date ' +  end_date + ', format: YYYY-MM-DD');
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter the end date as YYYY-MM-DD, for example 2020-12-31.');
 		}
 		
 		// simple date check
@@ -166,26 +159,22 @@
 		day = parseInt(items[2]);
 		if (!checkYearMonthDay(year, month, day))
 		{
-		    alert('Illegal end date ' +  end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter an end date that exists, for example 2020-12-31.');
 		}
 		
 		js_start_date = new Date(start_date);
 		if (isNaN(js_start_date))
 		{
-		    alert('Illegal start date: ' + start_date);
-		    return(false);
+		    return madrigalForms.error('#id_start_date', 'Enter a start date that exists, for example 2020-01-31.');
 		}
 		js_end_date = new Date(end_date);
 		if (isNaN(js_end_date))
 		{
-		    alert('Illegal end date: ' + end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter an end date that exists, for example 2020-12-31.');
 		}
 		if (js_start_date > js_end_date)
 		{
-		    alert('Start date ' + start_date + ' is later than end date ' + end_date);
-		    return(false);
+		    return madrigalForms.error('#id_end_date', 'Enter an end date on or after the start date.');
 		}
 		
 		// format
@@ -204,8 +193,7 @@
 		parmsSelected = $('input[name="parameters"]:checked');
 		if (parmsSelected.length == 0)
 		{
-		    alert('Must select at least one parameter');
-		    return(false);
+		    return madrigalForms.error('input[name="parameters"]', 'Select at least one parameter.');
 		}
 		var parmStr = '';
 		parmsSelected.each(function( index ) {
@@ -234,39 +222,34 @@
 		seasStartDay = parseInt($('#id_seasonalStartDay').val())
 		if (seasStartDay < 1 || seasStartDay > 31 || isNaN(seasStartDay))
 		{
-			alert('Seasonal start day must be integer between 1 and 31, not: ' + seasStartDay);
-		    return(false);
+			return madrigalForms.error('#id_seasonalStartDay', 'Enter a start day from 1 to 31.');
 		}
 		url += '&seasonalStartDay=' + seasStartDay
 		
 		seasStartMonth = parseInt($('#id_seasonalStartMonth').val())
 		if (seasStartMonth < 1 || seasStartMonth > 12 || isNaN(seasStartMonth))
 		{
-			alert('Seasonal start month must be integer between 1 and 12, not: ' + seasStartMonth);
-		    return(false);
+			return madrigalForms.error('#id_seasonalStartMonth', 'Enter a start month from 1 to 12.');
 		}
 		url += '&seasonalStartMonth=' + seasStartMonth
 		
 		seasEndDay = parseInt($('#id_seasonalEndDay').val())
 		if (seasEndDay < 1 || seasEndDay > 31 || isNaN(seasEndDay))
 		{
-			alert('Seasonal end day must be integer between 1 and 31, not: ' + seasEndDay);
-		    return(false);
+			return madrigalForms.error('#id_seasonalEndDay', 'Enter an end day from 1 to 31.');
 		}
 		url += '&seasonalEndDay=' + seasEndDay
 		
 		seasEndMonth = parseInt($('#id_seasonalEndMonth').val())
 		if (seasEndMonth < 1 || seasEndMonth > 12 || isNaN(seasEndMonth))
 		{
-			alert('Seasonal end month must be integer between 1 and 12, not: ' + seasEndMonth);
-		    return(false);
+			return madrigalForms.error('#id_seasonalEndMonth', 'Enter an end month from 1 to 12.');
 		}
 		url += '&seasonalEndMonth=' + seasEndMonth
 		// finally, make sure end not before start
 		if ((seasStartDay + (31*seasStartMonth)) > (seasEndDay + (31*seasEndMonth)))
 		{
-			alert('Seasonal start must not be after seasonal end');
-		    return(false);
+			return madrigalForms.error('#id_seasonalEndMonth', 'Enter an end day and month that come after the start day and month.');
 		}
 		
 		// parameter filter logic
@@ -289,8 +272,7 @@
 		        var parm_1_lower = Number(parm_1_lower_str);
 		        if (isNaN(parm_1_lower))
 				{
-					alert('Minimum value for parm 1 (' + parm_1 + ') is invalid number: ' + parm_1_lower_str);
-					return(false);
+					return madrigalForms.error('#id_parm_1_lower', 'Enter a number for the lower limit of filter 1.');
 				}
 		    }
 		    if (parm_1_upper_str.length > 0)
@@ -298,16 +280,14 @@
 		        var parm_1_upper = Number(parm_1_upper_str);
 		        if (isNaN(parm_1_upper))
 				{
-					alert('Maximum value for parm 1 (' + parm_1 + ') is invalid number: ' + parm_1_upper_str);
-					return(false);
+					return madrigalForms.error('#id_parm_1_upper', 'Enter a number for the upper limit of filter 1.');
 				}
 		    }
 		    if (parm_1_lower_str.length > 0 && parm_1_upper_str.length > 0)
 		    {
 		        if (parm_1_lower > parm_1_upper)
 		        {
-		            alert('Minimum parm 1 (' + parm_1 + ') <' + parm_1_lower_str + '> cannot be greater than maximum parm 1 <' + parm_1_upper_str + '>');
-					return(false);
+		            return madrigalForms.error('#id_parm_1_upper', 'Enter an upper limit for filter 1 that is at least its lower limit.');
 		        }
 		    }
 		    url += '&parm_1=' + parm_1 + '&parm_1_lower=' + parm_1_lower_str + '&parm_1_upper=' + parm_1_upper_str;
@@ -320,8 +300,7 @@
 		        var parm_2_lower = Number(parm_2_lower_str);
 		        if (isNaN(parm_2_lower))
 				{
-					alert('Minimum value for parm 2 (' + parm_2 + ') is invalid number: ' + parm_2_lower_str);
-					return(false);
+					return madrigalForms.error('#id_parm_2_lower', 'Enter a number for the lower limit of filter 2.');
 				}
 		    }
 		    if (parm_2_upper_str.length > 0)
@@ -329,16 +308,14 @@
 		        var parm_2_upper = Number(parm_2_upper_str);
 		        if (isNaN(parm_2_upper))
 				{
-					alert('Maximum value for parm 2 (' + parm_2 + ') is invalid number: ' + parm_2_upper_str);
-					return(false);
+					return madrigalForms.error('#id_parm_2_upper', 'Enter a number for the upper limit of filter 2.');
 				}
 		    }
 		    if (parm_2_lower_str.length > 0 && parm_2_upper_str.length > 0)
 		    {
 		        if (parm_2_lower > parm_2_upper)
 		        {
-		            alert('Minimum parm 2 (' + parm_2 + ') <' + parm_2_lower_str + '> cannot be greater than maximum parm 2 <' + parm_2_upper_str + '>');
-					return(false);
+		            return madrigalForms.error('#id_parm_2_upper', 'Enter an upper limit for filter 2 that is at least its lower limit.');
 		        }
 		    }
 		    url += '&parm_2=' + parm_2 + '&parm_2_lower=' + parm_2_lower_str + '&parm_2_upper=' + parm_2_upper_str;
@@ -351,8 +328,7 @@
 		        var parm_3_lower = Number(parm_3_lower_str);
 		        if (isNaN(parm_3_lower))
 				{
-					alert('Minimum value for parm 3 (' + parm_3 + ') is invalid number: ' + parm_3_lower_str);
-					return(false);
+					return madrigalForms.error('#id_parm_3_lower', 'Enter a number for the lower limit of filter 3.');
 				}
 		    }
 		    if (parm_3_upper_str.length > 0)
@@ -360,16 +336,14 @@
 		        var parm_3_upper = Number(parm_3_upper_str);
 		        if (isNaN(parm_3_upper))
 				{
-					alert('Maximum value for parm 3 (' + parm_3 + ') is invalid number: ' + parm_3_upper_str);
-					return(false);
+					return madrigalForms.error('#id_parm_3_upper', 'Enter a number for the upper limit of filter 3.');
 				}
 		    }
 		    if (parm_3_lower_str.length > 0 && parm_3_upper_str.length > 0)
 		    {
 		        if (parm_3_lower > parm_3_upper)
 		        {
-		            alert('Minimum parm 3 (' + parm_3 + ') <' + parm_3_lower_str + '> cannot be greater than maximum parm 3  <' + parm_3_upper_str + '>');
-					return(false);
+		            return madrigalForms.error('#id_parm_3_upper', 'Enter an upper limit for filter 3 that is at least its lower limit.');
 		        }
 		    }
 		    url += '&parm_3=' + parm_3 + '&parm_3_lower=' + parm_3_lower_str + '&parm_3_upper=' + parm_3_upper_str;
@@ -400,6 +374,7 @@
 		
 		// rebuild instruments list
 		madForm.instruments.options.length = 0;
+		madForm.instruments.options[0] = new Option('Select an instrument:', '0', false, true);
 		for(var count = 0; count < instArr.length; count++)
 		{
 
@@ -454,7 +429,7 @@
 			$("#id_parms_div").load(url);
 	    }
 	    else
-	    	$("#id_parms_div").html('<p><strong>Please select an instrument above first to see possible parameters available with that instrument</strong></p>');
+	    	$("#id_parms_div").html('<p class="mh-hint">Select an instrument to see its parameters.</p>');
 	    	
 	    $("#id_parms_filters_div").empty();
 	    if (kinst != 0)
@@ -463,7 +438,7 @@
 			$("#id_parms_filters_div").load(url);
 	    }
 	    else
-	    	$("#id_parms_div").html('<p><strong>Please select an instrument above first to see parameter filters<strong></p>');
+	    	$("#id_parms_filters_div").html('<p class="mh-hint">Select an instrument to filter the data by its parameters.</p>');
 	    
 	    // rebuild kindat list
 		madForm.kindat_select.options.length = 0;
@@ -516,9 +491,13 @@
 		{
 			return false;
 		}
+		madrigalForms.clear(madForm);
 		$("#script_output").empty();
 		var url = '{% url 'generate_download_advanced_script' %}' + '?' + query_str;
-		$("#script_output").load(url);
+		$("#script_output").load(url, function () {
+			$(".mh-output").prop("hidden", false);
+			$("#mh-output-title").focus();
+		});
 	}
 
 

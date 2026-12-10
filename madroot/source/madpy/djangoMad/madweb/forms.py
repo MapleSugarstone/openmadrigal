@@ -299,7 +299,7 @@ class RegisterForm(django.forms.Form):
         super(RegisterForm, self).__init__(*args, **kwargs)
         self.fields['user_fullname'] = django.forms.CharField(label='Full name', min_length=2, max_length=256)
         self.fields['user_email'] = django.forms.EmailField(label='Email')
-        self.fields['user_affiliation'] = django.forms.CharField(label='Affliation (type "None" if individual)', min_length=2, max_length=256)
+        self.fields['user_affiliation'] = django.forms.CharField(label='Affiliation (type "None" if individual)', min_length=2, max_length=256)
 
 
 
@@ -1319,11 +1319,12 @@ class ListExpForm(django.forms.Form):
                                                             initial=isGlobal)
         
         categoriesSelection = '0'
-        self.fields['categories'] = django.forms.MultipleChoiceField(widget=django.forms.SelectMultiple(attrs={"onChange":"updateInstruments(this.form)"}),
-                                                                     choices=getCategoryList(args, kwargs, madInstData, True), 
+        self.fields['categories'] = django.forms.MultipleChoiceField(widget=django.forms.SelectMultiple(attrs={"onChange":"updateInstruments(this.form)",
+                                                                                                             'size': '10', 'aria-describedby': 'id_categories_hint'}),
+                                                                     choices=getCategoryList(args, kwargs, madInstData, True),
                                                                      initial='0',
                                                                      label='Choose instrument category(s):')
-        self.fields['instruments'] = django.forms.MultipleChoiceField(widget = django.forms.SelectMultiple(),
+        self.fields['instruments'] = django.forms.MultipleChoiceField(widget = django.forms.SelectMultiple(attrs={'size': '10', 'aria-describedby': 'id_instruments_hint'}),
                                                                       choices=getInstrumentList(args, kwargs, madInstData, 'All instruments', local=False, includeYears=True),
                                                                       initial='0', label='Choose instrument(s)')
         
@@ -1389,8 +1390,8 @@ class DownloadAsIsScriptForm(django.forms.Form):
         now = datetime.datetime.now()
         endDateTime = datetime.datetime(now.year, 12, 31, 23, 59, 59)
         kwargs['isGlobal'] = '0'
-        formatChoices = (('hdf5', 'Hdf5'), ('ascii', 'Space-delimited ascii'), ('netCDF4', 'netCDF4'))
-        languageChoices = (('python', 'python'), ('Matlab', 'Matlab'), ('IDL', 'IDL'))
+        formatChoices = (('hdf5', 'HDF5'), ('ascii', 'Space-delimited ASCII'), ('netCDF4', 'netCDF4'))
+        languageChoices = (('python', 'Python'), ('Matlab', 'MATLAB'), ('IDL', 'IDL'))
         
         categoriesSelection = '0'
         self.fields['categories'] = django.forms.ChoiceField(widget=django.forms.Select(attrs={"onChange":"updateInstruments(this.form)"}),
@@ -1433,6 +1434,7 @@ class DownloadAsIsScriptForm(django.forms.Form):
                                                                         label='Choose one or more kinds of data:',
                                                                         required=False)
         self.fields['kindat_select'].widget.attrs['style']="max-width:100%;"
+        self.fields['kindat_select'].widget.attrs.update({'size': '8', 'aria-describedby': 'id_kindat_select_hint'})
         
         self.fields['expName'] = django.forms.CharField(max_length=256, required=False)
         
@@ -1480,9 +1482,9 @@ class DownloadAdvancedScriptForm(django.forms.Form):
         now = datetime.datetime.now()
         endDateTime = datetime.datetime(now.year, 12, 31, 23, 59, 59)
         kwargs['isGlobal'] = '0'
-        formatChoices = (('hdf5', 'Hdf5'), ('ascii', 'Space-delimited ascii'), ('netCDF4', 'netCDF4'))
+        formatChoices = (('hdf5', 'HDF5'), ('ascii', 'Space-delimited ASCII'), ('netCDF4', 'netCDF4'))
         directoryChoices = (('Directory', 'Directory'), ('File', 'File'))
-        languageChoices = (('python', 'python'), ('Matlab', 'Matlab'), ('IDL', 'IDL'))
+        languageChoices = (('python', 'Python'), ('Matlab', 'MATLAB'), ('IDL', 'IDL'))
         
         categoriesSelection = '0'
         self.fields['categories'] = django.forms.ChoiceField(widget=django.forms.Select(attrs={"onChange":"updateInstruments(this.form)"}),
@@ -1529,6 +1531,7 @@ class DownloadAdvancedScriptForm(django.forms.Form):
                                                                         label='Choose one or more kinds of data:',
                                                                         required=False)
         self.fields['kindat_select'].widget.attrs['style']="max-width:100%;"
+        self.fields['kindat_select'].widget.attrs.update({'size': '8', 'aria-describedby': 'id_kindat_select_hint'})
         
         self.fields['expName'] = django.forms.CharField(max_length=256, required=False)
         
@@ -1661,6 +1664,11 @@ class AdvScriptParmsFiltersForm(django.forms.Form):
                                                           choices=choices_with_null)
         self.fields['parm_3_lower'] = django.forms.CharField(required=False, initial='')
         self.fields['parm_3_upper'] = django.forms.CharField(required=False, initial='')
+
+        for i in (1, 2, 3):
+            self.fields['parm_%i' % i].widget.attrs['aria-label'] = 'Filter %i parameter' % i
+            self.fields['parm_%i_lower' % i].widget.attrs['aria-label'] = 'Filter %i lower limit' % i
+            self.fields['parm_%i_upper' % i].widget.attrs['aria-label'] = 'Filter %i upper limit' % i
         
         
         

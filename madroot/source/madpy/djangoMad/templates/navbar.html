@@ -17,15 +17,15 @@
 					<ul class="dropdown-menu mh-menu">
 						<li {{ list_active|safe }}><a href="{% url 'view_list' %}"{% if list_active %} aria-current="page"{% endif %}>
 							<span class="mh-menu__title">List experiments</span>
-							<span class="mh-menu__desc">Find experiments by instrument and date on any Madrigal site, then open one to retrieve its data.</span>
+							<span class="mh-menu__desc">Find experiments by instrument and date on any Madrigal site.</span>
 						</a></li>
 						<li {{ single_active|safe }}><a href="{% url 'view_single' %}"{% if single_active %} aria-current="page"{% endif %}>
 							<span class="mh-menu__title">Select single experiment</span>
 							<span class="mh-menu__desc">Select an experiment to view its files, plots, and downloads.</span>
 						</a></li>
 						<li {{ script_active|safe }}><a href="{% url 'choose_script' %}"{% if script_active %} aria-current="page"{% endif %}>
-							<span class="mh-menu__title">Create a download command</span>
-							<span class="mh-menu__desc">Create a command that downloads data from many experiments at once.</span>
+							<span class="mh-menu__title">Generate download command</span>
+							<span class="mh-menu__desc">Generate a command that downloads data from multiple experiments at once.</span>
 						</a></li>
 						<li {{ ftp_active|safe }}><a href="{% url 'ftp' %}"{% if ftp_active %} aria-current="page"{% endif %}>
 							<span class="mh-menu__title">FTP-like access</span>
@@ -54,7 +54,7 @@
 						</a></li>
 						<li {{ kindat_active|safe }}><a href="{% url 'kindat_metadata' %}"{% if kindat_active %} aria-current="page"{% endif %}>
 							<span class="mh-menu__title">Kind of data metadata</span>
-							<span class="mh-menu__desc">Kind of data codes (kindats). Each Madrigal file has one.</span>
+							<span class="mh-menu__desc">Kind of data codes (kindats).</span>
 						</a></li>
 						<li {{ filter_active|safe }}><a href="{% url 'docs' 'filter_desc.html' %}"{% if filter_active %} aria-current="page"{% endif %}>
 							<span class="mh-menu__title">Filter strings</span>
