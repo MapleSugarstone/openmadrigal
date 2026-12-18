@@ -1367,14 +1367,16 @@ class ListExpForm(django.forms.Form):
                     self.instruments.append((instDesc, id, kinst, yearList[0], yearList[-1], yearList[0], yearList[-1]))
                 else:
                     self.instruments.append((instDesc, id, kinst, 0, 0, yearList[0], yearList[-1]))
-                    
-                    
+
+
     def clean(self):
         """clean in the Django method to validate things in a form that require looking at multiple fields
         """
-        # rule 1 - start_date < end_date
+        # rule 1 - start_date < end_date, checked only when both dates are valid
+        if 'start_date' not in self.cleaned_data or 'end_date' not in self.cleaned_data:
+            return
         if self.cleaned_data['start_date'] > self.cleaned_data['end_date']:
-            raise django.forms.ValidationError('Error - start datetime greater than end datetime.')
+            raise django.forms.ValidationError('Enter an end date and time after the start date and time.')
         
         
 class DownloadAsIsScriptForm(django.forms.Form):

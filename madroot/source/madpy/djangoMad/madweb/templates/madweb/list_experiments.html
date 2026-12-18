@@ -2,45 +2,61 @@
 
 {% comment %}
 	Written by Bill Rideout brideout@haystack.mit.edu
-	
+
 	Base template for Madrigal list experiment web interface
-	
+
 	$Id: list_experiments.html 5322 2015-09-25 17:38:11Z brideout $
 {% endcomment %}
 
-{% block title %}List Madrigal experiments{% endblock %}
+{% block title %}{% if form_errors %}Error: {% endif %}Matching Madrigal experiments{% endblock %}
 
 {% block content %}
-	<center><h4>List of selected Madrigal experiments</h4></center>
-	
-	<table class="table table-condensed">
-		<thead>
-		    <tr>
-		    {% if not localOnly %}
-		        <th>Madrigal site</th>
-		    {% endif %}
-		        <th>Instrument name</th>
-		        <th>Start</th>
-		        <th>End</th>
-		        <th>Experiment name<th>
-		    </tr>
-		</thead>
-		<tbody>
-		{% for exp in expList %}
-		    {% if forloop.counter|divisibleby:2 %}
-		    <tr class="active">
-		    {% else %}
-		    <tr class="success">
-		    {% endif %}
-		    {% if not localOnly %}
-		        <td>{{ exp.8 }}</td>
-		    {% endif %}
-		        <td><a href="{{ exp.1 }}">{{ exp.3 }}</a></td>
-		        <td>{{ exp.5 }}</td>
-		        <td>{{ exp.6 }}</td>
-		        <td>{{ exp.2 }}</td>
-		    </tr>
-		{% endfor %}
-		</tbody>
-	</table>
+<div class="mh-pagehead">
+	<h1 class="mh-title">Matching experiments</h1>
+	{% if not form_errors %}
+	<p class="mh-summary" id="mh-result-summary">{{ expList|length }} experiment{{ expList|length|pluralize }} from {% if all_instruments %}all instruments{% else %}{{ instrument_count }} instrument{{ instrument_count|pluralize }}{% endif %} on {% if localOnly %}this site{% else %}all Madrigal sites{% endif %}, {{ start_dt|date:"Y-m-d H:i:s" }} to {{ end_dt|date:"Y-m-d H:i:s" }} UT</p>
+	{% endif %}
+</div>
+
+<div class="mh-toolbar">
+	<a class="btn btn-default" href="{% url 'view_list' %}">New search</a>
+</div>
+
+{% if form_errors %}
+<div class="mh-notice mh-notice--error" role="alert">
+	<p>Madrigal couldn't read this search. Start a new one.</p>
+	<ul>
+		{% for field, errors in form_errors.items %}<li>{{ field }}: {{ errors|join:" " }}</li>{% endfor %}
+	</ul>
+</div>
+{% elif expList %}
+<table class="table mh-results" aria-describedby="mh-result-summary">
+	<thead>
+		<tr>
+			<th scope="col">Experiment</th>
+			<th scope="col">Instrument</th>
+			<th scope="col">Start (UT)</th>
+			<th scope="col">End (UT)</th>
+			{% if not localOnly %}<th scope="col">Madrigal site</th>{% endif %}
+		</tr>
+	</thead>
+	<tbody>
+	{% for exp in expList %}
+		<tr>
+			<th scope="row"><a href="{{ exp.1 }}">{{ exp.2 }}</a></th>
+			<td>{{ exp.3 }}</td>
+			<td class="mh-time">{{ exp.5 }}</td>
+			<td class="mh-time">{{ exp.6 }}</td>
+			{% if not localOnly %}<td>{{ exp.8 }}</td>{% endif %}
+		</tr>
+	{% endfor %}
+	</tbody>
+</table>
+{% else %}
+<div class="mh-empty">
+	<h2 class="mh-empty__title">No experiments found</h2>
+	<p>No experiments match these instruments and dates. Try a wider date range, more instruments, or all Madrigal sites.</p>
+	<a class="btn btn-primary" href="{% url 'view_list' %}">New search</a>
+</div>
+{% endif %}
 {% endblock %}

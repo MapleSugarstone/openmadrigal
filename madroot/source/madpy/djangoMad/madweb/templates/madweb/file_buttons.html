@@ -5,44 +5,35 @@
 	
 	$Id: file_buttons.html 7319 2021-03-04 21:22:21Z brideout $
 {% endcomment %}
-                    <!-- file_buttons is its own row in main column -->
-					<div class="row">
-					
-						<div class="btn-toolbar" style="margin: 0;">
-			              <div class="btn-group">
-			                <button class="btn btn-primary" id="show_plots" data-toggle="tooltip" data-original-title="Click this button to show plots and any other documentation associated with this experiment." data-placement="bottom">{{ plot_label | default:"Plots/docs"}}</button>
-			              </div><!-- /btn-group -->
-			              <div class="btn-group">
-			                <button class="btn btn-primary dropdown-toggle my-dropdown" data-toggle="dropdown" title="Use this dropdown menu to download the file to your computer either as is (faster), or with selected parameters and filters (slower)." data-placement="right">Download file <span class="caret"></span></button>
-			                <ul class="dropdown-menu">
-			                  <li><a href="javascript:downloadAsIs()" data-toggle="tooltip" data-original-title="Download the file in your choice of formats as is (faster than Select parameters/filters)." data-placement="right">As is</a></li>
-			                  <li><a href="javascript:getAdvanced('download')" data-toggle="tooltip" data-original-title="Download the file with the parameters (and possibly data filters) you select (slower than As is)." data-placement="right">Select parameters/filters</a></li>
-			                </ul>
-			              </div><!-- /btn-group -->
-			              <div class="btn-group">
-			                <button class="btn btn-primary dropdown-toggle my-dropdown" data-toggle="dropdown" id="print_file_button" title="Use this dropdown menu to print the file to your web browser either as is (faster), or with selected parameters and filters (slower)." data-placement="right">Print file <span class="caret"></span></button>
-			                <ul class="dropdown-menu">
-			                  <li><a href="javascript:printAsIs()" data-toggle="tooltip" data-original-title="Print the file in your browser as is (faster than Select parameters/filters)." data-placement="right">As is</a></li>
-			                  <li><a href="javascript:getAdvanced('print')" data-toggle="tooltip" data-original-title="Print the file in your browser with the parameters (and possibly data filters) you select (slower than As is)." data-placement="right">Select parameters/filters</a></li>
-			                  <li><a href="javascript:listRecords()" data-toggle="tooltip" data-original-title="List the individual records in this file." data-placement="right">List records in file</a></li>
-			                </ul>
-			              </div><!-- /btn-group -->
-			              <div class="btn-group">
-			                <button class="btn btn-primary" id="show_info" data-toggle="tooltip" data-original-title="Click this button to show the descriptive text associated with the selected file." data-placement="bottom">View file info</button>
-			              </div><!-- /btn-group -->
-			              <div class="btn-group">
-			                <button class="btn btn-primary" id="show_doi" data-toggle="tooltip" data-original-title="Click this button to show a full citation with a permanent url useful for citing this data file in a publication." data-placement="bottom">Cite this file</button>
-			              </div><!-- /btn-group -->
-			            </div><!-- /btn-toolbar -->
+					<div class="btn-toolbar mh-file-actions" role="group" aria-label="Actions for selected file">
+						<div class="btn-group">
+							<button type="button" class="btn btn-primary" id="show_plots">{{ plot_label | default:"Plots/docs"}}</button>
+						</div>
+						<div class="btn-group">
+							<button type="button" class="btn btn-primary dropdown-toggle my-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Download file <span class="caret" aria-hidden="true"></span></button>
+							<ul class="dropdown-menu">
+								<li><a href="javascript:downloadAsIs()">As is (faster)</a></li>
+								<li><a href="javascript:getAdvanced('download')">With selected parameters and filters (slower)</a></li>
+							</ul>
+						</div>
+						<div class="btn-group">
+							<button type="button" class="btn btn-primary dropdown-toggle my-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" id="print_file_button">Print file <span class="caret" aria-hidden="true"></span></button>
+							<ul class="dropdown-menu">
+								<li><a href="javascript:printAsIs()">As is (faster)</a></li>
+								<li><a href="javascript:getAdvanced('print')">With selected parameters and filters (slower)</a></li>
+								<li><a href="javascript:listRecords()">List records in file</a></li>
+							</ul>
+						</div>
+						<div class="btn-group">
+							<button type="button" class="btn btn-primary" id="show_info">View file info</button>
+						</div>
+						<div class="btn-group">
+							<button type="button" class="btn btn-primary" id="show_doi">Cite this file</button>
+						</div>
+					</div>
 			            
 			            <script>
-			            $('[data-toggle="tooltip"]').tooltip();
-					    $('[data-toggle="tooltip"]').on('show.bs.tooltip', function() {
-						    // Only one tooltip should ever be open at a time
-						    $('.tooltip').not(this).hide();
-						});
-					    $('.my-dropdown').dropdown();
-						$('.my-dropdown').tooltip();
+			            $('.my-dropdown').dropdown();
 		
 			            $('#show_plots').on('click', function (e) {
 							var expID = '{{ form.exp_id.label }}';
@@ -73,7 +64,7 @@
 						    var filesize = parseInt({{ form.filesize.label }});
 						    var size_mb = parseInt(filesize / (1024*1025));
 						    if (size_mb > 50) {
-	            		           alert("The file to be analyzed is " + size_mb + " MBs.  Files greater than 50 MBs cannot be analyzed fast enough for a response via the web, and downloading the file directly is recommended. You can download the file using the Download File -> As Is selection.");
+	            		           madrigalResults.error("#file_data", "This file is " + size_mb + "MB. Madrigal can't analyze files over 50 MB on the web. Download the file as is.");
 	            		           return;
 	            		        }
 						    if (size_mb > 10) {
@@ -109,6 +100,7 @@
 				            	$.ajax({url: url, 
 				            		beforeSend: function () {
 						                $("#print_file_button").html("Printing...");
+						                madrigalResults.status(null, 'Printing file.');
 						            },
 				            		success: function(result){
 				            		    var resultArr = result.split(":");
@@ -117,7 +109,7 @@
 				            		    if (mbytes > 50) {
 				            		        var answer = confirm("The ascii file to be printed is " + mbytes + " MBs.  Are you sure you want to print it in your browser?  You can download the file as ascii instead by hitting Cancel, then using the Download file button.");
 				            		        if(!answer) {
-				            		            $("#print_file_button").html("Print File ");
+				            		            $("#print_file_button").html('Print file <span class="caret" aria-hidden="true"></span>');
 				            		        	return;
 				            		        }
 				            		    }
@@ -126,13 +118,13 @@
 							        	$.ajax({url: url,
 							        		success: function(result){
 							        		    $(".single_form").slice(divIndex,divIndex+1).html(result);
-							        			$("#print_file_button").html("Print File ");
+							        			$("#print_file_button").html('Print file <span class="caret" aria-hidden="true"></span>');
 							        		},
 							        	});
 							    	},
 							    	error: function (xhr) {
-						            	$("#print_file_button").html("Print File ");
-							            alert('Printing error: ' + xhr);
+						            	$("#print_file_button").html('Print file <span class="caret" aria-hidden="true"></span>');
+							            madrigalResults.error("#file_data", "Madrigal couldn't print this file. Try again, or download it instead.");
 							        }
 							    });
             				}
@@ -150,15 +142,16 @@
 				            	$.ajax({url: url, 
 				            		beforeSend: function () {
 						                $("#print_file_button").html("Listing...");
+						                madrigalResults.status(null, 'Listing records.');
 						            },
 				            		success: function(result){
 				            		    var resultArr = result.split(":");
 							            $(".single_form").slice(divIndex,divIndex+1).html(result);
-							        	$("#print_file_button").html("Print File ");
+							        	$("#print_file_button").html('Print file <span class="caret" aria-hidden="true"></span>');
 							    	},
 							    	error: function (xhr) {
-						            	$("#print_file_button").html("Print File ");
-							            alert('Printing error: ' + xhr);
+						            	$("#print_file_button").html('Print file <span class="caret" aria-hidden="true"></span>');
+							            madrigalResults.error("#file_data", "Madrigal couldn't list the records in this file. Try again.");
 							        }
 							    });
             				}
@@ -179,7 +172,7 @@
 							        	$(".single_form").slice(divIndex,divIndex+1).html(result);
 							    	},
 							    	error: function (xhr) {
-							            alert('Printing error: ' + xhr);
+							            madrigalResults.error("#file_data", "Madrigal couldn't load the file info. Try again.");
 							        }
 							    });
             				}
@@ -200,7 +193,7 @@
 							        	$(".single_form").slice(divIndex,divIndex+1).html(result);
 							    	},
 							    	error: function (xhr) {
-							            alert('Printing error: ' + xhr);
+							            madrigalResults.error("#file_data", "Madrigal couldn't load the citation. Try again.");
 							        }
 							    });
             				}
@@ -208,5 +201,4 @@
 						
 						</script>
 			            
-					</div> <!-- end row -->
 					

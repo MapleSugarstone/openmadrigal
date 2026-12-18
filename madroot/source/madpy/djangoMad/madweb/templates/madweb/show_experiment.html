@@ -8,7 +8,7 @@
 	$Id: show_experiment.html 7310 2021-03-02 14:31:06Z brideout $
 {% endcomment %}
 
-{% block title %}Show Madrigal experiment{% endblock %}
+{% block title %}{{ form.exp_desc.label }} | Madrigal experiment{% endblock %}
     
 {% block extra_head %}
     <script>
@@ -36,7 +36,9 @@
 {% endblock %}
     
 {% block content %}
-	<center><h4> {{ form.exp_desc.label }} </h4></center>
+	<div class="mh-pagehead">
+		<h1 class="mh-title">{{ form.exp_desc.label }}</h1>
+	</div>
 	
 	{% include "madweb/file_list.html" %}
 
@@ -46,10 +48,9 @@
 			{% include "madweb/file_buttons.html" %}
 		{% endif %}
 	</div> <!-- end subdivide -->
-	<div>&nbsp;</div>
 
 	<!-- file select div -->
-	<div class="col-md-12 single_form" id="file_data">
+	<div class="col-md-12 single_form" id="file_data" data-mh-panel>
 		{% if form.show_plots %}
 			{% include "madweb/show_plots.html" %}
 		{% elif form.plot_list %}
