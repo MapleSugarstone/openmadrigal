@@ -1,30 +1,21 @@
 {% comment %}
 	Written by Bill Rideout brideout@haystack.mit.edu
-	
-	Template for show doi 
-	
+
+	Template for show doi
+
 	$Id: show_doi.html 6140 2017-07-12 18:50:54Z brideout $
 {% endcomment %}
-                    <!-- show is its own row in main column -->
-					<div class="row">
-						<div class="panel panel-default">
-							<div class="panel-body box">
-							<p> Use the citation below to reference this data file. The url is meant to be a permanent url.  This data file may later be updated, but this link will still point to the original
-							version of the data file. </p>
-							<pre>{{ PI }}, {{ institution }}. ({{ year }}) Data from the CEDAR Madrigal database. Available from {{ url }}</pre>
-							</div>
-						</div>
-					</div> <!-- end row -->
-					
-					<style>
-					div.box{
-					  font-family: monospace;
-					  overflow-x: scroll;
-					  max-height: 80%;
-					  overflow-y: scroll;
-					}
-					</style>
-					
-					
-					
-					
+<section class="mh-panel" aria-labelledby="mh-panel-cite">
+	<h2 class="mh-panel__title" id="mh-panel-cite">Cite this file</h2>
+	<p>Use this citation to reference the file in a publication. The URL is permanent and always points to this version, even if the file is updated later.</p>
+	<div class="mh-code__block">
+		<div class="mh-code__bar">
+			<span class="mh-code__label">Citation</span>
+			<button type="button" class="btn btn-default mh-copy" data-copy-target="#mh-file-citation">
+				<span class="mh-copy__label mh-copy__label--idle">Copy<span class="sr-only"> citation</span></span>
+				<span class="mh-copy__label mh-copy__label--done" aria-hidden="true">Copied</span>
+			</button>
+		</div>
+		<pre id="mh-file-citation" tabindex="0">{{ PI }}, {{ institution }}. ({{ year }}) Data from the CEDAR Madrigal database. Available from {{ url }}</pre>
+	</div>
+</section>

@@ -221,4 +221,52 @@
   }
 
   window.madrigalForms = { error: showError, clear: clearErrors };
+
+  // Replaces a results area's content with an error notice.
+  function showResultError(target, message) {
+    var area = typeof target === 'string' ? document.querySelector(target) : target;
+    if (!area) {
+      announce(message);
+      return;
+    }
+    var notice = document.createElement('div');
+    notice.className = 'mh-notice mh-notice--error';
+    notice.setAttribute('role', 'alert');
+    var text = document.createElement('p');
+    text.textContent = message;
+    notice.appendChild(text);
+    area.innerHTML = '';
+    area.appendChild(notice);
+  }
+
+  function setStatus(target, message) {
+    var line = typeof target === 'string' ? document.querySelector(target) : target;
+    if (line) line.textContent = message;
+    announce(message);
+  }
+
+  // When a panel loads into a [data-mh-panel] area, this moves focus to its title so keyboard and screen reader users land on it.
+  function watchPanels() {
+    if (!window.MutationObserver) return;
+    var areas = document.querySelectorAll('[data-mh-panel]');
+    for (var i = 0; i < areas.length; i++) {
+      new MutationObserver(function (records) {
+        for (var r = 0; r < records.length; r++) {
+          for (var n = 0; n < records[r].addedNodes.length; n++) {
+            var node = records[r].addedNodes[n];
+            if (node.nodeType !== 1) continue;
+            var title = node.matches('.mh-panel__title') ? node : node.querySelector('.mh-panel__title');
+            if (title) {
+              title.setAttribute('tabindex', '-1');
+              title.focus();
+              return;
+            }
+          }
+        }
+      }).observe(areas[i], { childList: true, subtree: true });
+    }
+  }
+  watchPanels();
+
+  window.madrigalResults = { error: showResultError, status: setStatus };
 })();

@@ -103,32 +103,36 @@
         </script>
         {% endif %}
         
-                    <!-- exp_info is its own row in main column -->
-					<div class="row">
-						<table class="table table-bordered table-condensed">
-							<tr>
-								<td><small>PI: <a HREF="MAILTO:{{ form.pi_email.label }}">{{ form.pi_name.label }}</a> - please contact before using this data</small></td>
-								{% if form.register.label == '0' %}
-								<td><small>Email me if <a HREF="javascript:registerExp()">this experiment</a> OR if <a HREF="javascript:registerInst()"> any {{ form.inst_desc.label }} experiment</a> is updated.</small></td>
-								{% elif form.register.label == '1' %}
-								<td><small>Click <a HREF="javascript:unregisterExp()">here</a> to unregister for email for this experiment.</small></td>
-								{% elif form.register.label == '2' %}
-								<td><small>Click <a HREF="javascript:unregisterInst()">here</a> to unregister for email for {{ form.inst_desc.label }}.</small></td>
-								{% endif %}
-								<td class="mh-check"><label for="{{ form.includeNonDefault.id_for_label }}">{{ form.includeNonDefault }}Show non-default files</label></td>
-								
-							</tr>
-						</table>
-					</div>
-					
-					<!-- label is its own row in main column -->
-					<div class="row">
-						<label for="{{ form.file_list.id_for_label }}">File</label>
-					</div>
-					<div class="row">
-						<div class="col-md-12">
-							<!-- file_list select is its own row in main column -->
+					<dl class="mh-meta">
+						<dt>Principal investigator</dt>
+						{% if form.pi_name.label or form.pi_email.label %}
+						<dd><a href="mailto:{{ form.pi_email.label }}">{{ form.pi_name.label|default:form.pi_email.label }}</a>. Contact the principal investigator before using this data.</dd>
+						{% else %}
+						<dd>Not listed</dd>
+						{% endif %}
+						<dt>Email updates</dt>
+						<dd>
+							{% if form.register.label == '0' %}
+							<div class="mh-toolbar">
+								<button type="button" class="btn btn-default btn-sm" onclick="registerExp()">Email me when this experiment changes</button>
+								<button type="button" class="btn btn-default btn-sm" onclick="registerInst()">Email me when any {{ form.inst_desc.label }} experiment changes</button>
+							</div>
+							{% elif form.register.label == '1' %}
+							<p>Receive an email whenever this experiment changes.</p>
+							<button type="button" class="btn btn-default btn-sm" onclick="unregisterExp()">Stop emails for this experiment</button>
+							{% elif form.register.label == '2' %}
+							<p>Receive an email whenever any {{ form.inst_desc.label }} experiment changes.</p>
+							<button type="button" class="btn btn-default btn-sm" onclick="unregisterInst()">Stop emails for {{ form.inst_desc.label }}</button>
+							{% endif %}
+						</dd>
+					</dl>
+
+					<div class="mh-form mh-file-select">
+						<div class="form-group">
+							<label for="{{ form.file_list.id_for_label }}">File</label>
 							{{ form.file_list }}
-						</div> <!-- end span -->
-					</div> <!-- end row -->
-					<p></p>
+						</div>
+						<div class="form-group mh-check">
+							<label for="{{ form.includeNonDefault.id_for_label }}">{{ form.includeNonDefault }}Show non-default files</label>
+						</div>
+					</div>

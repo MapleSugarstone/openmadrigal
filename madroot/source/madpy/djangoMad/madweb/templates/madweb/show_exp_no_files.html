@@ -8,7 +8,7 @@
 	$Id: show_exp_no_files.html 6353 2017-12-05 18:50:08Z brideout $
 {% endcomment %}
 
-{% block title %}Show Madrigal experiment{% endblock %}
+{% block title %}{{ exp_desc }} | Madrigal experiment{% endblock %}
     
 {% block extra_head %}
     <script>
@@ -17,12 +17,16 @@
 {% endblock %}
     
 {% block content %}
-	<center><h4> {{ exp_desc }} </h4></center>
-	
-	<center><p>This experiment has no Madrigal CEDAR format Hdf5 files.  Showing only plots and auxillary files instead.</p></center>
+	<div class="mh-pagehead">
+		<h1 class="mh-title">{{ exp_desc }}</h1>
+	</div>
+
+	<div class="mh-notice">
+		<p>This experiment has no Madrigal data files in CEDAR HDF5 format, only the plots and other files listed below.</p>
+	</div>
 
 	<!-- file select div -->
-	<div class="col-md-12 single_form" id="file_data">
+	<div class="col-md-12 single_form" id="file_data" data-mh-panel>
 		{% include "madweb/show_plots.html" %}
 	</div> <!-- end subdivide -->
 {% endblock %}

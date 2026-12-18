@@ -875,10 +875,16 @@ def list_experiments(request):
     listForm = madweb.forms.ListExpForm(request.GET, initial = {'isTrusted': isTrusted})
     try:
         if not listForm.is_valid():
-            return(HttpResponse(str(listForm.errors)))
+            formErrors = {}
+            for field, errors in listForm.errors.items():
+                label = listForm.fields[field].label.rstrip(': ') if field in listForm.fields else 'Dates'
+                formErrors[label] = errors
+            return render(request, 'madweb/list_experiments.html', {'form_errors': formErrors,
+                                                                       'list_active': 'class="active"', 'site_name': siteName,
+                                                                       'site_list': siteList, 'bg_color': bg_color})
     except KeyError:
         return(HttpResponse('<p>Missing arguments in list_experiments</p>'))
-    
+
     kinstList = [int(kinst) for kinst in listForm.cleaned_data['instruments']]
     startDate = listForm.cleaned_data['start_date']
     startDT = datetime.datetime(startDate.year, startDate.month, startDate.day, startDate.hour, startDate.minute, startDate.second)
@@ -888,7 +894,10 @@ def list_experiments(request):
     expList = madWeb.getExperimentList(kinstList, startDT, endDT, localOnly)
     
     return render(request, 'madweb/list_experiments.html', {'expList':expList, 'localOnly':localOnly,
-                                                               'list_active': 'class="active"', 'site_name': siteName, 
+                                                               'start_dt': startDT, 'end_dt': endDT,
+                                                               'all_instruments': 0 in kinstList,
+                                                               'instrument_count': len(kinstList),
+                                                               'list_active': 'class="active"', 'site_name': siteName,
                                                                'site_list': siteList, 'bg_color': bg_color})
 
 
