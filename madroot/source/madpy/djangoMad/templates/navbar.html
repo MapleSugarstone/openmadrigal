@@ -2,8 +2,11 @@
 <header class="mh-header">
 	<div class="mh-header__inner">
 		<a class="mh-brand" href="{% url 'index' %}"{% if home_active %} aria-current="page"{% endif %}>
-			<span class="mh-brand__name">Madrigal</span>
-			<span class="mh-brand__site">{% if site_name %}{{ site_name }} database{% else %}Database{% endif %}</span>
+			<span class="mh-brand__logo"></span>
+			<span class="mh-brand__text">
+				<span class="mh-brand__name">Madrigal</span>
+				<span class="mh-brand__site">{% if site_name %}{{ site_name }} database{% else %}Database{% endif %}</span>
+			</span>
 		</a>
 
 		<button type="button" class="mh-menu-toggle" aria-controls="mh-nav" aria-expanded="false">
@@ -79,7 +82,6 @@
 						</a></li>
 					</ul>
 				</li>
-				<li {{ doc_active|safe }}><a class="mh-nav__link" href="{% url 'docs' 'madContents.html' %}"{% if doc_active %} aria-current="page"{% endif %}>Documentation</a></li>
 				{% if site_list %}
 				<li class="dropdown">
 					<button type="button" class="mh-nav__link" data-toggle="dropdown" aria-expanded="false">Madrigal sites<span class="mh-caret" aria-hidden="true"></span></button>
@@ -91,7 +93,34 @@
 					</ul>
 				</li>
 				{% endif %}
-				<li><a class="mh-nav__link" href="https://cedar.openmadrigal.org/openmadrigal">OpenMadrigal</a></li>
+				{# Only CEDAR runs apps/cedar. Other sites link to CEDAR's copies of these pages. #}
+				{% url 'open_madrigal' as om_url %}{% url 'madrigal_download' as om_download_url %}{% url 'madrigal_admin' as om_admin_url %}
+				<li class="dropdown">
+					<button type="button" class="mh-nav__link" data-toggle="dropdown" aria-expanded="false">OpenMadrigal<span class="mh-caret" aria-hidden="true"></span></button>
+					<ul class="dropdown-menu dropdown-menu-right mh-menu">
+						<li><a href="{{ om_url|default:'https://cedar.openmadrigal.org/openmadrigal' }}">
+							<span class="mh-menu__title">The Open Madrigal Initiative</span>
+							<span class="mh-menu__desc">The project that develops and supports the Madrigal database.</span>
+						</a></li>
+						<li><a href="{{ om_download_url|default:'https://cedar.openmadrigal.org/madrigalDownload' }}">
+							<span class="mh-menu__title">Download Madrigal</span>
+							<span class="mh-menu__desc">The Madrigal server and the client APIs for Python, MATLAB, and IDL.</span>
+						</a></li>
+						<li><a href="{{ om_admin_url|default:'https://cedar.openmadrigal.org/madrigalAdmin' }}">
+							<span class="mh-menu__title">Administering OpenMadrigal</span>
+							<span class="mh-menu__desc">Manual for the CEDAR archive, the developer's site, and Madrigal releases.</span>
+						</a></li>
+						<li><a href="https://github.com/MITHaystack/openmadrigal">
+							<span class="mh-menu__title">Madrigal server source code</span>
+							<span class="mh-menu__desc">MITHaystack/openmadrigal</span>
+						</a></li>
+						<li><a href="https://github.com/MITHaystack/madrigalWeb">
+							<span class="mh-menu__title">Madrigal Python API source code</span>
+							<span class="mh-menu__desc">MITHaystack/madrigalWeb</span>
+						</a></li>
+					</ul>
+				</li>
+				<li {{ doc_active|safe }}><a class="mh-nav__link" href="{% url 'docs' 'madContents.html' %}"{% if doc_active %} aria-current="page"{% endif %}>Documentation</a></li>
 			</ul>
 		</nav>
 	</div>

@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{% block title %}{{site_name}} Madrigal database{% endblock %}</title>
-	<link rel="icon" href="{% static 'favicon.ico' %}">
+	{% include "site_icon.html" %}
 	{# Because font-display: optional never swaps in a late font, preload it. #}
 	<link rel="preload" href="{% static 'fonts/atkinson-next-normal-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="{% static 'lib/css/bootstrap.min.css' %}">
