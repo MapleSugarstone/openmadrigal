@@ -397,13 +397,19 @@ def compare_to_archive(request):
     return(django.http.HttpResponse('%s None' % (revList[0])))
  
 
+def _site_info(request):
+    """Returns the site name and site list needed by footer.html."""
+    madDB = madrigal.metadata.MadrigalDB()
+    siteName, siteList = madrigal.ui.web.MadrigalWeb(madDB, request).getSiteInfo()
+    return {'site_name': siteName, 'site_list': siteList}
+
 def open_madrigal(request):
     """openmadrigal implements the openmadigal page
     """
     madDB = madrigal.metadata.MadrigalDB()
     madSiteObj = madrigal.metadata.MadrigalSite(madDB)
-    responseDict = {}
-    site_list = []
+    responseDict = _site_info(request)
+    all_sites = []
     for siteId, siteName in madSiteObj.getSiteList():
         if madSiteObj.getSiteServer(siteId).find('http') == -1:
             url = 'http://' + os.path.join(madSiteObj.getSiteServer(siteId),
@@ -411,22 +417,21 @@ def open_madrigal(request):
         else:
             url = os.path.join(madSiteObj.getSiteServer(siteId),
                                madSiteObj.getSiteDocRoot(siteId))
-        site_list.append((url, siteName))
-        
-    responseDict['site_list'] = site_list
+        all_sites.append((url, siteName))
+
+    # This list is not named site_list because footer.html expects site_list to contain (name, url) pairs.
+    responseDict['all_sites'] = all_sites
     return(render(request, 'openmadrigal.html', responseDict))
 
 def madrigal_admin(request):
     """madrigal_admin implements the openmadigal admin page
     """
-    responseDict = {}
-    return(render(request, 'admin.html', responseDict))
+    return(render(request, 'admin.html', _site_info(request)))
 
 def madrigal_download(request):
     """madrigal_download implements the openmadigal download page
     """
-    responseDict = {}
-    return(render(request, 'madDownload.html', responseDict))
+    return(render(request, 'madDownload.html', _site_info(request)))
 
 def get_citation_group_service(request):
     """get_citation_group returns a list of citations created as a group using a group id

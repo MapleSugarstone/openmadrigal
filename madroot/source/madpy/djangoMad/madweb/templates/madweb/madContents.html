@@ -1,51 +1,44 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-<title>Madrigal documentation - v3.0</title>
-<link href="/static/madrigal.css" rel="stylesheet" type="text/css" />
-<style type="text/css">
-	html body {
-		background-color: {{bg_color}};
-	}
-</style>
-</head>
+{% extends "base.html" %}
 
-<body>
-<center>
-  <h1>Madrigal Database v3.2.9 Documentation - Contents</h1>
-  <table width="100%" border="1">
-    <tr>
-      <td class="navigation"><a href="/">Home</a></td>
-    </tr>
-  </table>
-</center>
-<hr size="4" />
-<a href="https://www.youtube.com/playlist?list=PL1RuG8I4KhKYtbmLodBsmwxXuBgBHduwQ"><strong>Three ~10 minute YouTube videos on using Madrigal</strong></a>
-<ul>
-  <li><a href="{% url 'docs' 'madIntroduction.html' %}">1. Brief history of Madrigal</a></li>
-</ul>
-<ul>
-  <li><a href="{% url 'docs' 'whatsNew.html' %}">2. What's new in Madrigal 3.2.9</a></li>
-</ul>
-<ul>
-  <li><a href="{% url 'docs' 'wt_usersGuide.html' %}">3. Madrigal user's guide (How do I access Madrigal data?) </a>
-    <ul>
-      <li><a href="{% url 'docs' 'wt_contents.html' %}">2.1 Web interface tutorial </a></li>
-      <li><a href="{% url 'docs' 'rt_contents.html' %}">2.2 Remote data access programming tutorial</a></li>
-      <li><a href="{% url 'docs' 'rr_contents.html' %}">2.3 Remote data access programming reference guide</a></li>
-    </ul>
-  </li>
-</ul>
-<ul>
-  <li><a href="{% url 'docs' 'admin.html' %}">4. Madrigal Administrator's Guide</a></li>
-</ul>
-<ul>
-  <li><a href="{% url 'docs' 'dev_contents.html' %}">5. Madrigal Developer's Guide</a></li>
-</ul>
-<ul>
-  <li><a href="{{ siteSpecific }}">6. Site specific documentation</a></li>
-</ul>
-<p>&nbsp;</p>
-</body>
-</html>
+{# Rendered by madweb.views.docs. #}
+
+{% block title %}Documentation | Madrigal database at {{ site_name }}{% endblock %}
+
+{% block navbar %}{% include "navbar.html" with doc_active='class="active"' %}{% endblock %}
+
+{% block content %}
+<div class="mh-pagehead">
+	<h1 class="mh-title">Documentation</h1>
+	<p class="mh-subtitle">v3.2.9</p>
+	<p class="mh-lead">Learn to find and download data in your browser, access Madrigal from Python, MATLAB, or IDL, or run your own Madrigal site.</p>
+</div>
+
+<div class="mh-docs">
+	<section class="mh-docs__group" aria-labelledby="mh-docs-start">
+		<h2 id="mh-docs-start">Get started</h2>
+		<ul>
+			<li><a href="https://www.youtube.com/playlist?list=PL1RuG8I4KhKYtbmLodBsmwxXuBgBHduwQ">Three videos about using Madrigal</a><span>~10 minutes each.</span></li>
+			<li><a href="{% url 'docs' 'madIntroduction.html' %}">Brief history of Madrigal</a></li>
+			<li><a href="{% url 'docs' 'whatsNew.html' %}">What's new in Madrigal 3.2.9</a></li>
+		</ul>
+	</section>
+
+	<section class="mh-docs__group" aria-labelledby="mh-docs-users">
+		<h2 id="mh-docs-users"><a href="{% url 'docs' 'wt_usersGuide.html' %}">User's guide</a></h2>
+		<ul>
+			<li><a href="{% url 'docs' 'wt_contents.html' %}">Web interface tutorial</a><span>Find, plot, and download data in the browser.</span></li>
+			<li><a href="{% url 'docs' 'rt_contents.html' %}">Remote data access programming tutorial</a><span>Access Madrigal from Python, MATLAB, or IDL.</span></li>
+			<li><a href="{% url 'docs' 'rr_contents.html' %}">Remote data access programming reference guide</a><span>Every function in the remote APIs.</span></li>
+		</ul>
+	</section>
+
+	<section class="mh-docs__group" aria-labelledby="mh-docs-admin">
+		<h2 id="mh-docs-admin">Run a Madrigal site</h2>
+		<ul>
+			<li><a href="{% url 'docs' 'admin.html' %}">Madrigal administrator's guide</a></li>
+			<li><a href="{% url 'docs' 'dev_contents.html' %}">Madrigal developer's guide</a></li>
+			{% if siteSpecific != '#' %}<li><a href="{{ siteSpecific }}">Site specific documentation</a></li>{% endif %}
+		</ul>
+	</section>
+</div>
+{% endblock %}
